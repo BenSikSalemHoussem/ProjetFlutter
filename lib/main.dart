@@ -48,9 +48,29 @@ const List<Type> spikeTypes = <Type>[
   Database,
 ];
 
+/// Runs in a separate isolate when a push arrives while the app is in the
+/// background or killed. Android shows the notification by itself; this only logs.
+@pragma('vm:entry-point')
+Future<void> _onBackgroundMessage(RemoteMessage message) async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  debugPrint('FCM background message: ${message.messageId} ${message.data}');
+}
+
+/// Android channel used by order notifications (same id as the manifest default).
+const AndroidNotificationChannel ordersChannel = AndroidNotificationChannel(
+  'orders_channel',
+  'Orders',
+  description: 'Order status updates',
+  importance: Importance.high,
+);
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.onBackgroundMessage(_onBackgroundMessage);
+  await FlutterLocalNotificationsPlugin()
+      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+      ?.createNotificationChannel(ordersChannel);
   runApp(const SpikeApp());
 }
 
@@ -77,6 +97,36 @@ class SpikeScreen extends StatefulWidget {
 class _SpikeScreenState extends State<SpikeScreen> {
   String _googleResult = 'Not signed in';
   bool _busy = false;
+  String _fcmToken = 'Getting FCM token...';
+  String _lastPush = 'No push opened yet';
+
+  @override
+  void initState() {
+    super.initState();
+    _setUpMessaging();
+  }
+
+  /// M0 check: the device gets an FCM token, and tapping a push opens the app
+  /// with the message data (route, orderId).
+  Future<void> _setUpMessaging() async {
+    final messaging = FirebaseMessaging.instance;
+    final settings = await messaging.requestPermission();
+    final token = await messaging.getToken();
+    debugPrint('FCM_TOKEN=$token');
+    if (!mounted) return;
+    setState(() => _fcmToken = '${settings.authorizationStatus.name}\n$token');
+
+    final initial = await messaging.getInitialMessage();
+    if (initial != null) _showOpened('cold start', initial);
+    FirebaseMessaging.onMessageOpenedApp.listen((m) => _showOpened('background', m));
+    FirebaseMessaging.onMessage.listen((m) => _showOpened('foreground', m));
+  }
+
+  void _showOpened(String how, RemoteMessage m) {
+    debugPrint('FCM $how: ${m.notification?.title} ${m.data}');
+    if (!mounted) return;
+    setState(() => _lastPush = '$how: ${m.notification?.body} data=${m.data}');
+  }
 
   /// M0 check: Google Sign-In returns a Firebase user on the phone.
   Future<void> _signInWithGoogle() async {
@@ -124,6 +174,11 @@ class _SpikeScreenState extends State<SpikeScreen> {
           TextButton(onPressed: _busy ? null : _signOut, child: const Text('Sign out')),
           if (_busy) const LinearProgressIndicator(),
           SelectableText(_googleResult, key: const Key('googleResult')),
+          const Divider(height: 32),
+          const Text('FCM token:'),
+          SelectableText(_fcmToken, key: const Key('fcmToken')),
+          const SizedBox(height: 8),
+          Text(_lastPush, key: const Key('lastPush')),
           const Divider(height: 32),
           for (var i = 0; i < spikeTypes.length; i++)
             ListTile(
