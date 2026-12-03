@@ -1,22 +1,38 @@
 rules_version = '2';
 
-// Starter rules (M1). Everything not listed is denied.
-// The laptop worker uses the Admin SDK, which bypasses these rules.
-// Orders (M3) are added in their milestone.
+// Security rules (design section 7). Everything not listed is denied.
+// The laptop worker uses the Admin SDK, which bypasses these rules: that is
+// why every write involving money or trust (creating orders, totals) is done
+// by the worker, never by the phone.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Admin = users/{uid}.role == "admin", set by hand (console or worker
+    // script). .get() with a default, so a missing field is never an error.
     function isAdmin() {
       return signedIn()
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') == 'admin';
     }
 
+    // The update touches only these fields.
+    function onlyChanges(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    // Order status moves one step forward only.
+    function nextStatus(from, to) {
+      return (from == 'received' && to == 'preparing')
+        || (from == 'preparing' && to == 'on_the_way')
+        || (from == 'on_the_way' && to == 'delivered');
+    }
+
     // users/{uid}: the owner reads and writes their own profile, but can never
-    // set or change "role" (admin is granted by hand in the Firebase console).
+    // set or change "role" (admin is granted by hand).
     match /users/{uid} {
-      allow read: if isOwner(uid);
+      allow read: if isOwner(uid) || isAdmin();
       allow create: if isOwner(uid) && !('role' in request.resource.data);
       allow update: if isOwner(uid)
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']);
@@ -28,17 +44,52 @@ service cloud.firestore {
       }
     }
 
-    // meals/{id}: seeded by the worker (Admin SDK). Signed-in users read the
-    // menu; an admin may only change the price and the availability.
+    // meals/{id}: seeded by the worker. Signed-in users read the menu; an
+    // admin may only change the price and the availability.
     match /meals/{mealId} {
       allow read: if signedIn();
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['priceMillimes', 'available', 'updatedAt'])
+        && onlyChanges(['priceMillimes', 'available', 'updatedAt'])
         && request.resource.data.priceMillimes is int
         && request.resource.data.priceMillimes > 0
         && request.resource.data.available is bool;
       allow create, delete: if false;
+    }
+
+    // orderRequests/{id}: the phone asks for an order here; the worker checks
+    // it, computes the total and creates orders/{id}. The phone sends meal ids
+    // and quantities only, never a price. It can read its own request to see
+    // the answer ("done" or "rejected"), and can never change it afterwards.
+    match /orderRequests/{requestId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'items', 'address', 'phone', 'note', 'paymentMethod', 'status', 'createdAt', 'clientSentAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1
+        && request.resource.data.items.size() <= 30;
+      allow update, delete: if false;
+    }
+
+    // orders/{id}: created only by the worker. The customer reads their own
+    // orders; the admin reads all and moves the status one step forward.
+    match /orders/{orderId} {
+      allow read: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow update: if isAdmin()
+        && onlyChanges(['status', 'statusTimestamps', 'updatedAt'])
+        && nextStatus(resource.data.status, request.resource.data.status)
+        && request.resource.data.statusTimestamps.diff(resource.data.statusTimestamps)
+             .affectedKeys().hasOnly([request.resource.data.status]);
+      allow create, delete: if false;
+    }
+
+    // payments (bonus B3) and aiUsage (bonus B2) are written by the worker only.
+    match /payments/{paymentId} {
+      allow read: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow write: if false;
     }
   }
 }
