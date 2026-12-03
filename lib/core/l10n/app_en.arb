@@ -1,7 +1,6 @@
 {
   "@@locale": "en",
   "appTitle": "Foodorder",
-
   "common_retry": "Retry",
   "common_cancel": "Cancel",
   "common_save": "Save",
@@ -9,10 +8,21 @@
   "common_notFound": "Page not found",
   "common_empty": "Nothing here yet",
   "common_comingSoon": "Coming in {milestone}",
-  "@common_comingSoon": { "placeholders": { "milestone": { "type": "String" } } },
+  "@common_comingSoon": {
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      }
+    }
+  },
   "common_argument": "Received argument: {value}",
-  "@common_argument": { "placeholders": { "value": { "type": "String" } } },
-
+  "@common_argument": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "auth_loginTitle": "Welcome back",
   "auth_loginSubtitle": "Sign in to order your favourite meals",
   "auth_email": "Email",
@@ -34,9 +44,14 @@
   "auth_forgotHint": "Enter your email and we will send you a link to choose a new password.",
   "auth_sendLink": "Send the link",
   "auth_linkSent": "Link sent to {email}. Check your inbox.",
-  "@auth_linkSent": { "placeholders": { "email": { "type": "String" } } },
+  "@auth_linkSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "auth_backToLogin": "Back to sign in",
-
   "error_required": "This field is required",
   "error_email": "Enter a valid email address",
   "error_password": "At least 8 characters, with a letter and a digit",
@@ -53,7 +68,6 @@
   "error_unavailable": "Service unavailable. Try again.",
   "error_userDisabled": "This account is disabled",
   "error_generic": "Something went wrong. Try again.",
-
   "nav_menu": "Menu",
   "nav_cart": "Cart",
   "nav_orders": "Orders",
@@ -66,7 +80,6 @@
   "drawer_aboutText": "Food ordering mini-project built with Flutter and Firebase.",
   "shell_toggleTheme": "Switch light / dark theme",
   "shell_openMenu": "Open navigation menu",
-
   "settings_title": "Settings",
   "settings_language": "Language",
   "settings_theme": "Theme",
@@ -74,17 +87,20 @@
   "settings_themeLight": "Light",
   "settings_themeDark": "Dark",
   "settings_version": "Version {version}",
-  "@settings_version": { "placeholders": { "version": { "type": "String" } } },
-
+  "@settings_version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "profile_title": "Profile",
   "profile_email": "Email",
   "profile_name": "Display name",
   "profile_phone": "Phone",
   "profile_address": "Delivery address",
   "profile_saved": "Profile saved",
-
   "menu_title": "Menu",
-  "menu_sampleMeal": "Open a sample meal",
   "meal_title": "Meal",
   "cart_title": "Your cart",
   "orders_title": "My orders",
@@ -94,5 +110,51 @@
   "confirmation_title": "Order confirmed",
   "tracking_title": "Order tracking",
   "admin_ordersTitle": "Orders (admin)",
-  "admin_mealEditTitle": "Edit meal"
+  "admin_mealEditTitle": "Edit meal",
+  "error_timeout": "The server took too long to answer. Try again.",
+  "menu_catBeef": "Beef",
+  "menu_catChicken": "Chicken",
+  "menu_catSeafood": "Seafood",
+  "menu_catPasta": "Pasta",
+  "menu_catDessert": "Dessert",
+  "menu_empty": "No meals in this category yet",
+  "menu_unavailable": "Unavailable",
+  "menu_quickAdd": "Add one to the cart",
+  "menu_added": "{qty} × {name} added to the cart",
+  "@menu_added": {
+    "placeholders": {
+      "qty": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meal_ingredients": "Ingredients",
+  "meal_instructions": "Instructions",
+  "meal_area": "Cuisine: {area}",
+  "@meal_area": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "meal_quantity": "Quantity",
+  "meal_decrease": "Decrease quantity",
+  "meal_increase": "Increase quantity",
+  "meal_addToCart": "Add · {total}",
+  "@meal_addToCart": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "meal_added": "Added",
+  "meal_unavailableHint": "This meal is unavailable right now",
+  "meal_recipeNotFound": "No recipe found for this meal",
+  "meal_notFound": "This meal is no longer on the menu",
+  "meal_recipeLanguage": "Recipe provided in English by TheMealDB"
 }

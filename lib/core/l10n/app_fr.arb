@@ -1,7 +1,6 @@
 {
   "@@locale": "fr",
   "appTitle": "Foodorder",
-
   "common_retry": "Réessayer",
   "common_cancel": "Annuler",
   "common_save": "Enregistrer",
@@ -10,7 +9,6 @@
   "common_empty": "Rien pour le moment",
   "common_comingSoon": "Disponible en {milestone}",
   "common_argument": "Argument reçu : {value}",
-
   "auth_loginTitle": "Bon retour",
   "auth_loginSubtitle": "Connectez-vous pour commander vos plats préférés",
   "auth_email": "E-mail",
@@ -33,7 +31,6 @@
   "auth_sendLink": "Envoyer le lien",
   "auth_linkSent": "Lien envoyé à {email}. Consultez votre boîte de réception.",
   "auth_backToLogin": "Retour à la connexion",
-
   "error_required": "Ce champ est obligatoire",
   "error_email": "Saisissez une adresse e-mail valide",
   "error_password": "Au moins 8 caractères, avec une lettre et un chiffre",
@@ -50,7 +47,6 @@
   "error_unavailable": "Service indisponible. Réessayez.",
   "error_userDisabled": "Ce compte est désactivé",
   "error_generic": "Une erreur est survenue. Réessayez.",
-
   "nav_menu": "Menu",
   "nav_cart": "Panier",
   "nav_orders": "Commandes",
@@ -63,7 +59,6 @@
   "drawer_aboutText": "Mini-projet de commande de repas réalisé avec Flutter et Firebase.",
   "shell_toggleTheme": "Basculer thème clair / sombre",
   "shell_openMenu": "Ouvrir le menu de navigation",
-
   "settings_title": "Paramètres",
   "settings_language": "Langue",
   "settings_theme": "Thème",
@@ -71,16 +66,13 @@
   "settings_themeLight": "Clair",
   "settings_themeDark": "Sombre",
   "settings_version": "Version {version}",
-
   "profile_title": "Profil",
   "profile_email": "E-mail",
   "profile_name": "Nom affiché",
   "profile_phone": "Téléphone",
   "profile_address": "Adresse de livraison",
   "profile_saved": "Profil enregistré",
-
   "menu_title": "Menu",
-  "menu_sampleMeal": "Ouvrir un plat d'exemple",
   "meal_title": "Plat",
   "cart_title": "Votre panier",
   "orders_title": "Mes commandes",
@@ -90,5 +82,27 @@
   "confirmation_title": "Commande confirmée",
   "tracking_title": "Suivi de commande",
   "admin_ordersTitle": "Commandes (admin)",
-  "admin_mealEditTitle": "Modifier le plat"
+  "admin_mealEditTitle": "Modifier le plat",
+  "error_timeout": "Le serveur met trop de temps à répondre. Réessayez.",
+  "menu_catBeef": "Bœuf",
+  "menu_catChicken": "Poulet",
+  "menu_catSeafood": "Fruits de mer",
+  "menu_catPasta": "Pâtes",
+  "menu_catDessert": "Desserts",
+  "menu_empty": "Aucun plat dans cette catégorie pour le moment",
+  "menu_unavailable": "Indisponible",
+  "menu_quickAdd": "Ajouter un au panier",
+  "menu_added": "{qty} × {name} ajouté au panier",
+  "meal_ingredients": "Ingrédients",
+  "meal_instructions": "Préparation",
+  "meal_area": "Cuisine : {area}",
+  "meal_quantity": "Quantité",
+  "meal_decrease": "Diminuer la quantité",
+  "meal_increase": "Augmenter la quantité",
+  "meal_addToCart": "Ajouter · {total}",
+  "meal_added": "Ajouté",
+  "meal_unavailableHint": "Ce plat est indisponible pour le moment",
+  "meal_recipeNotFound": "Aucune recette trouvée pour ce plat",
+  "meal_notFound": "Ce plat n'est plus au menu",
+  "meal_recipeLanguage": "Recette fournie en anglais par TheMealDB"
 }

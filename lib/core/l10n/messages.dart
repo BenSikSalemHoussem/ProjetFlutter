@@ -15,6 +15,7 @@ enum Msg {
   weakPassword,
   tooManyRequests,
   network,
+  timeout,
   permissionDenied,
   unavailable,
   userDisabled,
@@ -46,6 +47,8 @@ enum Msg {
         return l.error_tooManyRequests;
       case Msg.network:
         return l.error_network;
+      case Msg.timeout:
+        return l.error_timeout;
       case Msg.permissionDenied:
         return l.error_permissionDenied;
       case Msg.unavailable:

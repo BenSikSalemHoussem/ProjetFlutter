@@ -1,4 +1,10 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:http/http.dart' as http;
+
+import '../network/api_exception.dart';
 
 import '../l10n/messages.dart';
 
@@ -34,5 +40,9 @@ Msg messageForError(Object error) {
         return Msg.network;
     }
   }
+  // REST (TheMealDB) errors.
+  if (error is SocketException || error is http.ClientException) return Msg.network;
+  if (error is TimeoutException) return Msg.timeout;
+  if (error is ApiException) return Msg.unavailable;
   return Msg.generic;
 }

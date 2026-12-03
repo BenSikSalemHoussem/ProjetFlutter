@@ -1,7 +1,6 @@
 {
   "@@locale": "ar",
   "appTitle": "Foodorder",
-
   "common_retry": "إعادة المحاولة",
   "common_cancel": "إلغاء",
   "common_save": "حفظ",
@@ -10,7 +9,6 @@
   "common_empty": "لا يوجد شيء بعد",
   "common_comingSoon": "متوفر في {milestone}",
   "common_argument": "المعطى المستلم: {value}",
-
   "auth_loginTitle": "مرحبًا بعودتك",
   "auth_loginSubtitle": "سجّل الدخول لطلب أطباقك المفضلة",
   "auth_email": "البريد الإلكتروني",
@@ -33,7 +31,6 @@
   "auth_sendLink": "إرسال الرابط",
   "auth_linkSent": "تم إرسال الرابط إلى {email}. تحقق من بريدك.",
   "auth_backToLogin": "العودة إلى تسجيل الدخول",
-
   "error_required": "هذا الحقل مطلوب",
   "error_email": "أدخل بريدًا إلكترونيًا صالحًا",
   "error_password": "8 أحرف على الأقل، مع حرف ورقم",
@@ -50,7 +47,6 @@
   "error_unavailable": "الخدمة غير متاحة. حاول مجددًا.",
   "error_userDisabled": "هذا الحساب معطّل",
   "error_generic": "حدث خطأ ما. حاول مجددًا.",
-
   "nav_menu": "القائمة",
   "nav_cart": "السلة",
   "nav_orders": "الطلبات",
@@ -63,7 +59,6 @@
   "drawer_aboutText": "مشروع صغير لطلب الطعام مبني باستخدام Flutter و Firebase.",
   "shell_toggleTheme": "التبديل بين الوضع الفاتح والداكن",
   "shell_openMenu": "فتح قائمة التنقل",
-
   "settings_title": "الإعدادات",
   "settings_language": "اللغة",
   "settings_theme": "المظهر",
@@ -71,16 +66,13 @@
   "settings_themeLight": "فاتح",
   "settings_themeDark": "داكن",
   "settings_version": "الإصدار {version}",
-
   "profile_title": "الملف الشخصي",
   "profile_email": "البريد الإلكتروني",
   "profile_name": "الاسم المعروض",
   "profile_phone": "الهاتف",
   "profile_address": "عنوان التوصيل",
   "profile_saved": "تم حفظ الملف الشخصي",
-
   "menu_title": "القائمة",
-  "menu_sampleMeal": "فتح طبق تجريبي",
   "meal_title": "طبق",
   "cart_title": "سلتك",
   "orders_title": "طلباتي",
@@ -90,5 +82,27 @@
   "confirmation_title": "تم تأكيد الطلب",
   "tracking_title": "تتبع الطلب",
   "admin_ordersTitle": "الطلبات (الإدارة)",
-  "admin_mealEditTitle": "تعديل الطبق"
+  "admin_mealEditTitle": "تعديل الطبق",
+  "error_timeout": "استغرق الخادم وقتًا طويلًا للرد. حاول مجددًا.",
+  "menu_catBeef": "لحم بقري",
+  "menu_catChicken": "دجاج",
+  "menu_catSeafood": "مأكولات بحرية",
+  "menu_catPasta": "معكرونة",
+  "menu_catDessert": "حلويات",
+  "menu_empty": "لا توجد أطباق في هذه الفئة حاليًا",
+  "menu_unavailable": "غير متوفر",
+  "menu_quickAdd": "أضف واحدًا إلى السلة",
+  "menu_added": "تمت إضافة {qty} × {name} إلى السلة",
+  "meal_ingredients": "المكونات",
+  "meal_instructions": "طريقة التحضير",
+  "meal_area": "المطبخ: {area}",
+  "meal_quantity": "الكمية",
+  "meal_decrease": "إنقاص الكمية",
+  "meal_increase": "زيادة الكمية",
+  "meal_addToCart": "أضف · {total}",
+  "meal_added": "تمت الإضافة",
+  "meal_unavailableHint": "هذا الطبق غير متوفر حاليًا",
+  "meal_recipeNotFound": "لم يتم العثور على وصفة لهذا الطبق",
+  "meal_notFound": "هذا الطبق لم يعد في القائمة",
+  "meal_recipeLanguage": "الوصفة مقدمة باللغة الإنجليزية من TheMealDB"
 }
