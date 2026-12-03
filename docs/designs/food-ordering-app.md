@@ -670,6 +670,18 @@ What M1 did differently from Step 1, and why:
 - **Splash Lottie** is a hand-made animation (`assets/lottie/splash.json`), so no third-party asset was downloaded; it can be swapped for a LottieFiles one.
 - Verified on the emulator: CUJ 1 (validation errors, sign-up, `users/{uid}` without `role`, FCM token saved, Google sign-in on the release APK, logout removes the token) and CUJ 5 (Arabic RTL + dark theme survive a kill/reopen, `users.locale` updated).
 
+### Implementation notes (M2, 2026-12-03)
+
+What M2 did differently from Step 2 / 3.26–3.27, and why:
+- **Seed script lives in the laptop worker** (`worker/src/seed.js`, `npm run seed`, `--force`, `--dry-run`) and uses the service-account key, not `functions/scripts/seed.js` with Application Default Credentials: there are no Cloud Functions on the Spark plan. It validates `seed/menu.json` before writing.
+- **Seed and meals rules were done in M2** (review finding IB1), not M3: the menu cannot be tested without them. The `meals` rule: read by any signed-in user; update by an admin only, limited to `priceMillimes` (int > 0), `available` (bool) and `updatedAt`; create and delete denied.
+- **`watchMeals()` orders by `name` only** and the provider groups by category: ordering by category and name would need a composite index. The list is sorted by the localized name on screen.
+- **Halal filter** was checked against each recipe's ingredients and instructions (pork, bacon, ham, chorizo, wine, sherry, sake, etc.), not only the title. Pasta has exactly 8 compliant meals on TheMealDB.
+- **`add_to_cart.dart`** is the single add entry point; in M2 it only shows the SnackBar. M3 replaces its body with `CartProvider.add`.
+- **New `Msg.timeout`** and REST error mapping (`SocketException`/`ClientException` → network, `TimeoutException` → timeout, `ApiException` → unavailable) in `messageForError`.
+- **Dev helper** `npm run set-available -- <id> <true|false>` in the worker, to test availability before the admin screen exists.
+- Verified on the phone (release APK, French): menu tabs, Hero, recipe, quantity, add morph, live "Unavailable" update and disabled Add. On the emulator: offline error + Retry, Arabic RTL. Unit tests: `test/menu/`.
+
 ### Milestones and exit criteria
 
 | # | Content | Done when |

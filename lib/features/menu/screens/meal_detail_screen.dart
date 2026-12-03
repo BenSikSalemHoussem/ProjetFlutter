@@ -98,6 +98,11 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           SliverAppBar(
             pinned: true,
             expandedHeight: 300,
+            // Dark round background: the arrow stays readable on light photos.
+            leading: const Padding(
+              padding: EdgeInsets.all(6),
+              child: CircleAvatar(backgroundColor: Colors.black45, child: BackButton(color: Colors.white)),
+            ),
             flexibleSpace: FlexibleSpaceBar(
               background: Hero(
                 tag: widget.args.heroTag ?? MealCard.heroTag(meal.id),
@@ -203,8 +208,10 @@ class _RecipeSection extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.circle, size: 8),
                   minLeadingWidth: 8,
-                  title: Text(ing.name),
-                  trailing: Text(ing.measure, style: theme.textTheme.bodySmall),
+                  // API text is English: force left-to-right so "5 tbs"
+                  // is not shown as "tbs 5" in Arabic.
+                  title: Text(ing.name, textDirection: TextDirection.ltr),
+                  trailing: Text(ing.measure, textDirection: TextDirection.ltr, style: theme.textTheme.bodySmall),
                 );
               },
             ),
