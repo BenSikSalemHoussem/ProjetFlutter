@@ -658,6 +658,18 @@ Consequences:
 - The Functions region question (`europe-west1`, `AI_REGION`) no longer applies: the worker runs wherever the laptop is.
 - M3, M4 and B1–B3 steps that name Cloud Functions are rewritten for the worker when each milestone starts.
 
+### Implementation notes (M1, 2026-12-03)
+
+What M1 did differently from Step 1, and why:
+- **Splash route is `/`** (not `/splash`), so no "not found" page sits under it (review finding I-M1).
+- **No forward references** (review finding IB1): `main.dart` registers only `SettingsProvider` and `AuthProvider`; Menu, Cart, Orders and Admin providers are added by the milestone that creates them. `AppModules` and `Features` flags are not created yet; they arrive with the first bonus.
+- **`PushService` has a minimal M1 part** (channel, background handler, `registerToken`, `removeToken`), because CUJ 1 requires the FCM token to be saved. Tap routing and foreground display stay in M4.
+- **Starter `firestore.rules` deployed in M1** (users + fcmTokens only; owner-only, `role` can't be written by the client). Meals and orders rules are added in M2/M3.
+- **Messages are a typed enum** (`Msg` in `core/l10n/messages.dart`) instead of string keys: validators, error mapping and `AsyncState` return a `Msg`, and widgets translate it.
+- **`BottomNavigationBar`** (not Material 3 `NavigationBar`), to match the requirement's wording. Tab screens own their AppBar; the shell's Drawer is opened through `ShellScope`.
+- **Splash Lottie** is a hand-made animation (`assets/lottie/splash.json`), so no third-party asset was downloaded; it can be swapped for a LottieFiles one.
+- Verified on the emulator: CUJ 1 (validation errors, sign-up, `users/{uid}` without `role`, FCM token saved, Google sign-in on the release APK, logout removes the token) and CUJ 5 (Arabic RTL + dark theme survive a kill/reopen, `users.locale` updated).
+
 ### Milestones and exit criteria
 
 | # | Content | Done when |
