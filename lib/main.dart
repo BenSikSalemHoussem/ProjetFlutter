@@ -24,6 +24,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
+import 'firebase_options.dart';
+
 /// One type from each package, so the compiler really links every package.
 const List<Type> spikeTypes = <Type>[
   CachedNetworkImage,
@@ -46,8 +48,9 @@ const List<Type> spikeTypes = <Type>[
   Database,
 ];
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const SpikeApp());
 }
 
@@ -59,16 +62,77 @@ class SpikeApp extends StatelessWidget {
     return MaterialApp(
       title: 'Foodorder M0 spike',
       theme: ThemeData(colorSchemeSeed: Colors.deepOrange, useMaterial3: true),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('M0 dependency spike')),
-        body: ListView.builder(
-          itemCount: spikeTypes.length,
-          itemBuilder: (context, i) => ListTile(
-            leading: const Icon(Icons.check_circle, color: Colors.green),
-            title: Text(spikeTypes[i].toString()),
-            subtitle: Text(p.basename('package_$i')),
+      home: const SpikeScreen(),
+    );
+  }
+}
+
+class SpikeScreen extends StatefulWidget {
+  const SpikeScreen({super.key});
+
+  @override
+  State<SpikeScreen> createState() => _SpikeScreenState();
+}
+
+class _SpikeScreenState extends State<SpikeScreen> {
+  String _googleResult = 'Not signed in';
+  bool _busy = false;
+
+  /// M0 check: Google Sign-In returns a Firebase user on the phone.
+  Future<void> _signInWithGoogle() async {
+    setState(() => _busy = true);
+    try {
+      final account = await GoogleSignIn().signIn();
+      if (account == null) {
+        setState(() => _googleResult = 'Cancelled');
+        return;
+      }
+      final auth = await account.authentication;
+      final credential = GoogleAuthProvider.credential(
+        idToken: auth.idToken,
+        accessToken: auth.accessToken,
+      );
+      final result = await FirebaseAuth.instance.signInWithCredential(credential);
+      setState(() => _googleResult = 'Signed in: ${result.user?.email} (uid ${result.user?.uid})');
+    } catch (e) {
+      setState(() => _googleResult = 'Error: $e');
+    } finally {
+      setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _signOut() async {
+    await GoogleSignIn().signOut();
+    await FirebaseAuth.instance.signOut();
+    setState(() => _googleResult = 'Not signed in');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('M0 dependency spike')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('Firebase project: ${Firebase.app().options.projectId}'),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: _busy ? null : _signInWithGoogle,
+            icon: const Icon(Icons.login),
+            label: const Text('Sign in with Google'),
           ),
-        ),
+          TextButton(onPressed: _busy ? null : _signOut, child: const Text('Sign out')),
+          if (_busy) const LinearProgressIndicator(),
+          SelectableText(_googleResult, key: const Key('googleResult')),
+          const Divider(height: 32),
+          for (var i = 0; i < spikeTypes.length; i++)
+            ListTile(
+              dense: true,
+              leading: const Icon(Icons.check_circle, color: Colors.green),
+              title: Text(spikeTypes[i].toString()),
+              subtitle: Text(p.basename('package_$i')),
+            ),
+        ],
       ),
     );
   }

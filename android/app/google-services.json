@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1001884217986",
+    "project_id": "foodorder-miniprojet",
+    "storage_bucket": "foodorder-miniprojet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1001884217986:android:83c8021995bbda38c8ba9b",
+        "android_client_info": {
+          "package_name": "tn.miniprojet.foodorder"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1001884217986-c940mb97susgnveio9tadjqi941vn7h2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tn.miniprojet.foodorder",
+            "certificate_hash": "23a44e26fdf4984915d775227fa2cd4973463b5f"
+          }
+        },
+        {
+          "client_id": "1001884217986-mfv2t7plu9nb3nttbqslumjmchhm9tik.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXol2KaYB90onvAqbCHoFCHXk5jyfqXRk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1001884217986-mfv2t7plu9nb3nttbqslumjmchhm9tik.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
