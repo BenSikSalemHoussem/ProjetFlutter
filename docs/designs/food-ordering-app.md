@@ -636,11 +636,33 @@ The work is done milestone by milestone. **Each milestone ends with:**
 
 The `mandatory-only` git tag is created at the end of M5. No bonus code is written before it.
 
+### Decision update (2026-12-03): no Blaze plan, laptop Node worker instead of Cloud Functions
+
+Blaze needs a payment card and the team has none, so the project stays on the free **Spark** plan, where Cloud Functions cannot be deployed. The author chose to replace Cloud Functions with a small **Node.js worker** that runs on a team laptop.
+
+How it works:
+- The worker uses the Firebase Admin SDK with a service-account key. The key stays on the laptop as `worker/service-account.json` and is never committed (it is matched by `service-account*.json` in `.gitignore`).
+- The app never calls the server directly. It writes a **request document** to Firestore. The worker listens to that collection, does the trusted work with the same pure modules the design planned for Functions (`pricing.js`, `notifyDecision.js`, `notifyText.js`), and writes the result back.
+
+| Planned Cloud Function | Replacement |
+| --- | --- |
+| `placeOrder` (callable) | The app creates `orderRequests/{id}` with `{uid, items:[{mealId, qty}], address, phone, paymentMethod}`. The worker validates it, computes the total from Firestore prices, and creates `orders/{id}` with the same ID. Clients still cannot create `orders` directly. |
+| `onOrderWritten` (trigger) | The worker listens to `orders` and sends the FCM pushes. |
+| `createPaymentIntent` / `confirmPayment` | Request documents handled by the worker, which holds the Stripe test secret key (B3). |
+| `aiSuggest` | Request documents handled by the worker, which holds the Gemini key (B2). |
+
+Consequences:
+- **The worker must be running on a laptop with internet during the demo.** If it is stopped, orders stay "Sending…" and no push is sent. The demo script starts it first.
+- An order appears about one second after "Confirm" instead of instantly. The app listens for `orders/{id}` to appear.
+- Requests older than 2 minutes are rejected by the worker, and checkout is disabled while offline, so a request queued offline is not processed much later.
+- The Functions region question (`europe-west1`, `AI_REGION`) no longer applies: the worker runs wherever the laptop is.
+- M3, M4 and B1–B3 steps that name Cloud Functions are rewritten for the worker when each milestone starts.
+
 ### Milestones and exit criteria
 
 | # | Content | Done when |
 |---|---|---|
-| M0 | Dependency spike, Firebase project, accounts | Release APK with **all** planned packages builds on Flutter 3.16.2 and opens on the phone; Google Sign-In returns a user on the phone; hello-world function deployed to `europe-west1`; Stripe test key works (PaymentIntent created by curl, currency decided); Gemini key answers one request from `europe-west1` (or `AI_REGION` switched to `us-central1`) |
+| M0 | Dependency spike, Firebase project, accounts, worker | Release APK with **all** planned packages builds on Flutter 3.16.2 and opens on the phone; Google Sign-In returns a user on the phone; the laptop worker reads Firestore with the Admin SDK and sends an FCM push that the phone receives in the background; Stripe test key works (PaymentIntent created by curl, currency decided); Gemini key answers one request from the laptop |
 | M1 | App skeleton: theme, languages, settings, auth, shell, navigation | CUJ 1 and CUJ 5 pass; all routes exist (placeholder bodies allowed for M2–M3 screens) |
 | M2 | Menu, meal detail (REST), animations | CUJ 2 passes; Hero, AnimatedOpacity visible |
 | M3 | Cart, checkout, `placeOrder`, orders, tracking, admin, rules, seed | CUJ 3 (without push) and CUJ 4 (without push) pass; rules tests pass |
@@ -653,7 +675,7 @@ The `mandatory-only` git tag is created at the end of M5. No bonus code is writt
 **What counts as "M0 failed":**
 - After one working day, a **mandatory** package (Firebase family, google_sign_in, google_mobile_ads, flutter_local_notifications) still can't produce a release APK that runs on the phone. The author is then asked to choose between upgrading Flutter and dropping the package's requirement.
 - If only `flutter_stripe` fails, the payment bonus is dropped or moved to Konnect; this is not an M0 failure.
-- If Blaze billing is refused, the author is told immediately, because G3 depends on it.
+- Blaze billing: refused (no card). Resolved by the laptop worker decision above; not an M0 failure.
 
 ### Target Files to Create/Modify
 
