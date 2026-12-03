@@ -1,0 +1,362 @@
+[
+  {
+    "idMeal": "53281",
+    "name": "Algerian Kefta (Meatballs)",
+    "nameFr": "Kefta algérienne (boulettes)",
+    "nameAr": "كفتة جزائرية",
+    "category": "Beef",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/8rfd4q1764112993.jpg",
+    "priceMillimes": 29500
+  },
+  {
+    "idMeal": "53053",
+    "name": "Beef Rendang",
+    "nameFr": "Rendang de bœuf",
+    "nameAr": "رندانغ اللحم البقري",
+    "category": "Beef",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/bc8v651619789840.jpg",
+    "priceMillimes": 34000
+  },
+  {
+    "idMeal": "52827",
+    "name": "Massaman Beef Curry",
+    "nameFr": "Curry massaman au bœuf",
+    "nameAr": "كاري ماسامان باللحم",
+    "category": "Beef",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/tvttqv1504640475.jpg",
+    "priceMillimes": 33000
+  },
+  {
+    "idMeal": "53006",
+    "name": "Moussaka",
+    "nameFr": "Moussaka",
+    "nameAr": "مسقعة",
+    "category": "Beef",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/ctg8jd1585563097.jpg",
+    "priceMillimes": 31500
+  },
+  {
+    "idMeal": "52770",
+    "name": "Spaghetti Bolognese",
+    "nameFr": "Spaghetti bolognaise",
+    "nameAr": "سباغيتي بولونيز",
+    "category": "Beef",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/sutysw1468247559.jpg",
+    "priceMillimes": 28000
+  },
+  {
+    "idMeal": "53217",
+    "name": "Shawarma Chuck Roast Wrap",
+    "nameFr": "Wrap shawarma au bœuf",
+    "nameAr": "لفافة شاورما لحم",
+    "category": "Beef",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/swo87v1763595282.jpg",
+    "priceMillimes": 30000
+  },
+  {
+    "idMeal": "53251",
+    "name": "Turkish Lahmacun",
+    "nameFr": "Lahmacun turc",
+    "nameAr": "لحم بعجين تركي",
+    "category": "Beef",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/tqd3ac1763786065.jpg",
+    "priceMillimes": 28500
+  },
+  {
+    "idMeal": "53359",
+    "name": "Beef Mandi",
+    "nameFr": "Mandi au bœuf",
+    "nameAr": "مندي لحم",
+    "category": "Beef",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/1nalo51765188375.jpg",
+    "priceMillimes": 38000
+  },
+  {
+    "idMeal": "52772",
+    "name": "Teriyaki Chicken Casserole",
+    "nameFr": "Gratin de poulet teriyaki",
+    "nameAr": "طاجن دجاج ترياكي",
+    "category": "Chicken",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg",
+    "priceMillimes": 22000
+  },
+  {
+    "idMeal": "52850",
+    "name": "Chicken Couscous",
+    "nameFr": "Couscous au poulet",
+    "nameAr": "كسكسي بالدجاج",
+    "category": "Chicken",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/qxytrx1511304021.jpg",
+    "priceMillimes": 19500
+  },
+  {
+    "idMeal": "52806",
+    "name": "Tandoori Chicken",
+    "nameFr": "Poulet tandoori",
+    "nameAr": "دجاج تندوري",
+    "category": "Chicken",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/qptpvt1487339892.jpg",
+    "priceMillimes": 23500
+  },
+  {
+    "idMeal": "53280",
+    "name": "Algerian Roast Chicken",
+    "nameFr": "Poulet rôti à l'algérienne",
+    "nameAr": "دجاج محمر على الطريقة الجزائرية",
+    "category": "Chicken",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/nlxald1764112200.jpg",
+    "priceMillimes": 24000
+  },
+  {
+    "idMeal": "53287",
+    "name": "Chicken and Sweet Potato Tagine",
+    "nameFr": "Tajine de poulet aux patates douces",
+    "nameAr": "طاجين دجاج بالبطاطا الحلوة",
+    "category": "Chicken",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/d8bfyg1764117503.jpg",
+    "priceMillimes": 21000
+  },
+  {
+    "idMeal": "53218",
+    "name": "Chicken Shawarma",
+    "nameFr": "Shawarma au poulet",
+    "nameAr": "شاورما دجاج",
+    "category": "Chicken",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/hcg6l91763596970.jpg",
+    "priceMillimes": 18000
+  },
+  {
+    "idMeal": "52814",
+    "name": "Thai Green Curry",
+    "nameFr": "Curry vert thaï",
+    "nameAr": "كاري أخضر تايلاندي",
+    "category": "Chicken",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg",
+    "priceMillimes": 22500
+  },
+  {
+    "idMeal": "52795",
+    "name": "Chicken Handi",
+    "nameFr": "Poulet handi",
+    "nameAr": "دجاج هاندي",
+    "category": "Chicken",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg",
+    "priceMillimes": 26000
+  },
+  {
+    "idMeal": "52959",
+    "name": "Baked Salmon with Fennel & Tomatoes",
+    "nameFr": "Saumon au four, fenouil et tomates",
+    "nameAr": "سلمون مشوي بالشمر والطماطم",
+    "category": "Seafood",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/1548772327.jpg",
+    "priceMillimes": 45000
+  },
+  {
+    "idMeal": "53178",
+    "name": "Fried Calamari",
+    "nameFr": "Calamars frits",
+    "nameAr": "كاليماري مقلي",
+    "category": "Seafood",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/yhi46r1763330279.jpg",
+    "priceMillimes": 32000
+  },
+  {
+    "idMeal": "53144",
+    "name": "Gambas al Ajillo",
+    "nameFr": "Crevettes à l’ail",
+    "nameAr": "قمبري بالثوم",
+    "category": "Seafood",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/ze8uwg1763196123.jpg",
+    "priceMillimes": 39000
+  },
+  {
+    "idMeal": "52802",
+    "name": "Fish Pie",
+    "nameFr": "Gratin de poisson",
+    "nameAr": "فطيرة السمك",
+    "category": "Seafood",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/ysxwuq1487323065.jpg",
+    "priceMillimes": 34500
+  },
+  {
+    "idMeal": "53103",
+    "name": "Barramundi with Moroccan Spices",
+    "nameFr": "Barramundi aux épices marocaines",
+    "nameAr": "سمك باراموندي بالتوابل المغربية",
+    "category": "Seafood",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/4o4wh11761848573.jpg",
+    "priceMillimes": 42000
+  },
+  {
+    "idMeal": "52975",
+    "name": "Tuna and Egg Briks",
+    "nameFr": "Briks au thon et à l’œuf",
+    "nameAr": "بريك بالتن والبيض",
+    "category": "Seafood",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/2dsltq1560461468.jpg",
+    "priceMillimes": 30000
+  },
+  {
+    "idMeal": "53205",
+    "name": "Thai Prawn Curry",
+    "nameFr": "Curry de crevettes thaï",
+    "nameAr": "كاري القمبري التايلاندي",
+    "category": "Seafood",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/qqlwv91763501559.jpg",
+    "priceMillimes": 38500
+  },
+  {
+    "idMeal": "52819",
+    "name": "Cajun Spiced Fish Tacos",
+    "nameFr": "Tacos de poisson cajun",
+    "nameAr": "تاكو السمك بتوابل الكاجون",
+    "category": "Seafood",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/uvuyxu1503067369.jpg",
+    "priceMillimes": 33000
+  },
+  {
+    "idMeal": "52839",
+    "name": "Chilli Prawn Linguine",
+    "nameFr": "Linguine aux crevettes pimentées",
+    "nameAr": "لينغويني بالقمبري الحار",
+    "category": "Pasta",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/usywpp1511189717.jpg",
+    "priceMillimes": 24000
+  },
+  {
+    "idMeal": "53064",
+    "name": "Fettuccine Alfredo",
+    "nameFr": "Fettuccine Alfredo",
+    "nameAr": "فيتوتشيني ألفريدو",
+    "category": "Pasta",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/0jv5gx1661040802.jpg",
+    "priceMillimes": 19000
+  },
+  {
+    "idMeal": "52835",
+    "name": "Creamy Fettucine Alfredo",
+    "nameFr": "Fettucine Alfredo crémeuses",
+    "nameAr": "فيتوتشيني ألفريدو بالكريمة",
+    "category": "Pasta",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/uquqtu1511178042.jpg",
+    "priceMillimes": 18500
+  },
+  {
+    "idMeal": "52829",
+    "name": "Grilled Mac and Cheese Sandwich",
+    "nameFr": "Sandwich grillé mac and cheese",
+    "nameAr": "ساندويتش ماك أند تشيز مشوي",
+    "category": "Pasta",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/xutquv1505330523.jpg",
+    "priceMillimes": 16000
+  },
+  {
+    "idMeal": "53461",
+    "name": "Macaroni Pie",
+    "nameFr": "Gratin de macaronis",
+    "nameAr": "فطيرة المعكرونة",
+    "category": "Pasta",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/kpiu4t1782242131.jpg",
+    "priceMillimes": 17500
+  },
+  {
+    "idMeal": "53504",
+    "name": "Macaroni Pudding",
+    "nameFr": "Pudding aux macaronis",
+    "nameAr": "بودينغ المعكرونة",
+    "category": "Pasta",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/hbte551782770868.jpg",
+    "priceMillimes": 16500
+  },
+  {
+    "idMeal": "52837",
+    "name": "Pilchard Puttanesca",
+    "nameFr": "Puttanesca aux sardines",
+    "nameAr": "بوتانيسكا بالسردين",
+    "category": "Pasta",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/vvtvtr1511180578.jpg",
+    "priceMillimes": 20000
+  },
+  {
+    "idMeal": "53093",
+    "name": "Syrian Spaghetti",
+    "nameFr": "Spaghetti à la syrienne",
+    "nameAr": "سباغيتي سورية",
+    "category": "Pasta",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/5fu4ew1760524857.jpg",
+    "priceMillimes": 18000
+  },
+  {
+    "idMeal": "52970",
+    "name": "Tunisian Orange Cake",
+    "nameFr": "Gâteau tunisien à l’orange",
+    "nameAr": "كعكة البرتقال التونسية",
+    "category": "Dessert",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/y4jpgq1560459207.jpg",
+    "priceMillimes": 9000
+  },
+  {
+    "idMeal": "53216",
+    "name": "Knafeh",
+    "nameFr": "Knafeh",
+    "nameAr": "كنافة",
+    "category": "Dessert",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/76nffj1763593933.jpg",
+    "priceMillimes": 12500
+  },
+  {
+    "idMeal": "53221",
+    "name": "Mamoul (Eid Biscuits)",
+    "nameFr": "Maamoul (biscuits de l’Aïd)",
+    "nameAr": "معمول العيد",
+    "category": "Dessert",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/35kejr1763599712.jpg",
+    "priceMillimes": 10000
+  },
+  {
+    "idMeal": "53291",
+    "name": "Gazelle Horns",
+    "nameFr": "Cornes de gazelle",
+    "nameAr": "كعب الغزال",
+    "category": "Dessert",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/0h1b7m1764120235.jpg",
+    "priceMillimes": 11500
+  },
+  {
+    "idMeal": "52976",
+    "name": "Cashew Ghoriba Biscuits",
+    "nameFr": "Ghriba aux noix de cajou",
+    "nameAr": "غريبة الكاجو",
+    "category": "Dessert",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/t3r3ka1560461972.jpg",
+    "priceMillimes": 8000
+  },
+  {
+    "idMeal": "52905",
+    "name": "Chocolate Souffle",
+    "nameFr": "Soufflé au chocolat",
+    "nameAr": "سوفليه الشوكولاتة",
+    "category": "Dessert",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/twspvx1511784937.jpg",
+    "priceMillimes": 13000
+  },
+  {
+    "idMeal": "52858",
+    "name": "New York Cheesecake",
+    "nameFr": "Cheesecake new-yorkais",
+    "nameAr": "تشيز كيك نيويورك",
+    "category": "Dessert",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/swttys1511385853.jpg",
+    "priceMillimes": 14000
+  },
+  {
+    "idMeal": "53153",
+    "name": "Churros",
+    "nameFr": "Churros",
+    "nameAr": "تشوروس",
+    "category": "Dessert",
+    "thumbUrl": "https://www.themealdb.com/images/media/meals/nxnny61763250596.jpg",
+    "priceMillimes": 8500
+  }
+]

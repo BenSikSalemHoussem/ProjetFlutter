@@ -2,12 +2,16 @@ rules_version = '2';
 
 // Starter rules (M1). Everything not listed is denied.
 // The laptop worker uses the Admin SDK, which bypasses these rules.
-// Meals (M2) and orders (M3) are added in their milestones.
+// Orders (M3) are added in their milestone.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') == 'admin';
+    }
 
     // users/{uid}: the owner reads and writes their own profile, but can never
     // set or change "role" (admin is granted by hand in the Firebase console).
@@ -22,6 +26,19 @@ service cloud.firestore {
       match /fcmTokens/{token} {
         allow read, write: if isOwner(uid);
       }
+    }
+
+    // meals/{id}: seeded by the worker (Admin SDK). Signed-in users read the
+    // menu; an admin may only change the price and the availability.
+    match /meals/{mealId} {
+      allow read: if signedIn();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['priceMillimes', 'available', 'updatedAt'])
+        && request.resource.data.priceMillimes is int
+        && request.resource.data.priceMillimes > 0
+        && request.resource.data.available is bool;
+      allow create, delete: if false;
     }
   }
 }
