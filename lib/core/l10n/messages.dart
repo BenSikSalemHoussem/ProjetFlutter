@@ -16,6 +16,11 @@ enum Msg {
   tooManyRequests,
   network,
   timeout,
+  serverTimeout,
+  orderRejected,
+  mealUnavailable,
+  pricesChanged,
+  offline,
   permissionDenied,
   unavailable,
   userDisabled,
@@ -49,6 +54,16 @@ enum Msg {
         return l.error_network;
       case Msg.timeout:
         return l.error_timeout;
+      case Msg.serverTimeout:
+        return l.error_serverTimeout;
+      case Msg.orderRejected:
+        return l.error_orderRejected;
+      case Msg.mealUnavailable:
+        return l.error_mealUnavailable;
+      case Msg.pricesChanged:
+        return l.error_pricesChanged;
+      case Msg.offline:
+        return l.error_offline;
       case Msg.permissionDenied:
         return l.error_permissionDenied;
       case Msg.unavailable:

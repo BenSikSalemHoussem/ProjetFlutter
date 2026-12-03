@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
 
+import '../../cart/providers/cart_provider.dart';
 import '../../cart/screens/cart_screen.dart';
 import '../../orders/screens/orders_screen.dart';
 import '../../profile/screens/profile_screen.dart';
@@ -10,7 +12,7 @@ import '../widgets/menu_tab_navigator.dart';
 import '../widgets/shell_scope.dart';
 
 /// Signed-in home: Drawer + BottomNavigationBar + 4 tabs kept alive in an
-/// IndexedStack. (Banner ad and cart badge are added in M5 / M3.)
+/// IndexedStack, with the cart count as a badge. (Banner ad: M5.)
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -47,6 +49,12 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final cartCount = context.select<CartProvider, int>((c) => c.count);
+    Widget cartIcon(IconData icon) => Badge(
+          isLabelVisible: cartCount > 0,
+          label: Text('$cartCount'),
+          child: Icon(icon),
+        );
     return PopScope(
       canPop: false,
       onPopInvoked: _onBack,
@@ -70,7 +78,7 @@ class _HomeShellState extends State<HomeShell> {
             onTap: _onTabTapped,
             items: [
               BottomNavigationBarItem(icon: const Icon(Icons.restaurant_menu_outlined), activeIcon: const Icon(Icons.restaurant_menu), label: l.nav_menu),
-              BottomNavigationBarItem(icon: const Icon(Icons.shopping_cart_outlined), activeIcon: const Icon(Icons.shopping_cart), label: l.nav_cart),
+              BottomNavigationBarItem(icon: cartIcon(Icons.shopping_cart_outlined), activeIcon: cartIcon(Icons.shopping_cart), label: l.nav_cart),
               BottomNavigationBarItem(icon: const Icon(Icons.receipt_long_outlined), activeIcon: const Icon(Icons.receipt_long), label: l.nav_orders),
               BottomNavigationBarItem(icon: const Icon(Icons.person_outline), activeIcon: const Icon(Icons.person), label: l.nav_profile),
             ],

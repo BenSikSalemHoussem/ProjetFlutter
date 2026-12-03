@@ -59,7 +59,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   void _retry() => setState(() => _recipeFuture = _api.getRecipe(widget.args.mealId));
 
   void _add(Meal meal) {
-    addToCart(context, meal, _qty);
+    if (!addToCart(context, meal, _qty)) return;
     // Button morph: becomes a green "Added ✓" pill for 1.5 s.
     setState(() => _justAdded = true);
     _addedTimer?.cancel();

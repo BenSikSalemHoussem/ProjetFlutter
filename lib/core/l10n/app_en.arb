@@ -156,5 +156,132 @@
   "meal_unavailableHint": "This meal is unavailable right now",
   "meal_recipeNotFound": "No recipe found for this meal",
   "meal_notFound": "This meal is no longer on the menu",
-  "meal_recipeLanguage": "Recipe provided in English by TheMealDB"
+  "meal_recipeLanguage": "Recipe provided in English by TheMealDB",
+  "error_serverTimeout": "The restaurant server is not answering. Your order was not placed; try again in a moment.",
+  "error_orderRejected": "The order was refused. Check your details and try again.",
+  "error_mealUnavailable": "A meal in your cart is no longer available. Check your cart.",
+  "error_pricesChanged": "Prices or availability changed. Your cart was updated: check it before ordering.",
+  "error_offline": "You are offline. This action needs an internet connection.",
+  "cart_empty": "Your cart is empty. Add meals from the menu.",
+  "cart_maxReached": "Maximum {max} portions per meal",
+  "@cart_maxReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cart_removed": "{name} removed",
+  "@cart_removed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cart_undo": "Undo",
+  "cart_unitPrice": "{price} each",
+  "@cart_unitPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "cart_total": "Total · {count, plural, =1{1 portion} other{{count} portions}}",
+  "@cart_total": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cart_checkout": "Checkout",
+  "checkout_summary": "Your order",
+  "checkout_total": "Total",
+  "checkout_totalHint": "The final total is computed by the restaurant from current prices.",
+  "checkout_delivery": "Delivery",
+  "checkout_note": "Note for the restaurant (optional)",
+  "checkout_payment": "Payment",
+  "checkout_cash": "Cash on delivery",
+  "checkout_place": "Place order · {total}",
+  "@checkout_place": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "checkout_sending": "Sending to the restaurant…",
+  "confirmation_thanks": "Thank you! Your order was received.",
+  "confirmation_track": "Track order",
+  "confirmation_backToMenu": "Back to menu",
+  "order_number": "Order #{number}",
+  "@order_number": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "order_portions": "{count, plural, =1{1 portion} other{{count} portions}}",
+  "@order_portions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orders_empty": "No orders here yet",
+  "tracking_details": "Details",
+  "tracking_notFound": "Order not found",
+  "status_received": "Received",
+  "status_preparing": "Preparing",
+  "status_onTheWay": "On the way",
+  "status_delivered": "Delivered",
+  "payment_none": "Pay on delivery",
+  "payment_pending": "Payment pending",
+  "payment_paid": "Paid",
+  "payment_failed": "Payment failed",
+  "admin_tabOrders": "Orders",
+  "admin_tabMeals": "Meals",
+  "admin_noOrders": "No open orders",
+  "admin_moveTo": "{status}",
+  "@admin_moveTo": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "admin_confirmMove": "Move this order to “{status}”? The customer will see it.",
+  "@admin_confirmMove": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "admin_moved": "Order #{number}: {status}",
+  "@admin_moved": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "admin_price": "Price",
+  "admin_currentPrice": "Current price: {price}",
+  "@admin_currentPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "admin_available": "Available",
+  "admin_saved": "Meal saved"
 }
