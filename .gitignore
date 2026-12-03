@@ -50,3 +50,7 @@ functions/.secret.local
 service-account*.json
 # Release keys (never committed). The shared demo debug key is allowed in android/.gitignore.
 *.jks
+
+# Laptop worker
+worker/node_modules/
+worker/.env

@@ -1,0 +1,16 @@
+{
+  "name": "foodorder-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Laptop worker for the Foodorder app: replaces Cloud Functions on the free Spark plan (Admin SDK).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node src/check.js"
+  },
+  "dependencies": {
+    "firebase-admin": "13.10.0"
+  }
+}
