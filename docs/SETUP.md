@@ -51,9 +51,15 @@ The worker is a Node.js program that uses the Firebase Admin SDK. It must be
 running during the demo: it turns `orderRequests` into `orders`, sends push
 notifications, and (later) handles Stripe and AI requests.
 
-1. Firebase console → Project settings → Service accounts → **Generate new private key**.
-2. Save the file as `worker/service-account.json`. It is git-ignored (`service-account*.json`); never commit it, never put it in the app.
-3. Install and check:
+The team decided to commit **everything in `worker/`**, including the secrets
+(`worker/service-account.json` and `worker/.env`), so a teammate only needs to
+clone and run. This is only acceptable because the GitHub repository is
+**private**: never make it public, and never copy these files into the app. If
+the repo is ever made public, revoke the service-account key (Firebase console →
+Service accounts), the Stripe key and the Gemini key at once.
+
+1. (Already done) Firebase console → Project settings → Service accounts → **Generate new private key**, saved as `worker/service-account.json`.
+2. Install and check:
 
 ```bash
 cd worker
@@ -67,7 +73,7 @@ The app prints its token in the log as `FCM_TOKEN=...`
 
 4. Gemini (AI bonus): create a key at <https://aistudio.google.com/apikey> in a
    separate Google project with **no billing** (free tier). Put it in
-   `worker/.env` (git-ignored):
+   `worker/.env` (committed, private repo only):
 
 ```bash
 GEMINI_API_KEY=...
@@ -102,9 +108,9 @@ npm run check:stripe             # creates a test PaymentIntent in TND and EUR
 
 | Secret | Where it lives | Never in |
 | --- | --- | --- |
-| Service-account key | `worker/service-account.json` | git, APK |
-| Stripe secret key (`rk_test_...`) | `worker/.env` | git, APK |
-| Gemini API key | `worker/.env` | git, APK |
+| Service-account key | `worker/service-account.json` (committed, private repo) | APK, public repo |
+| Stripe secret key (`rk_test_...`) | `worker/.env` (committed, private repo) | APK, public repo |
+| Gemini API key | `worker/.env` (committed, private repo) | APK, public repo |
 | Stripe publishable key (`pk_test_...`) | app code | — (public by design) |
 
 Only Stripe **test mode** and Google **test** AdMob IDs are used.

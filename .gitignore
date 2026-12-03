@@ -51,6 +51,8 @@ service-account*.json
 # Release keys (never committed). The shared demo debug key is allowed in android/.gitignore.
 *.jks
 
-# Laptop worker
+# Laptop worker: everything in worker/ is committed (team decision, PRIVATE repo only),
+# including worker/.env and worker/service-account.json. Only downloaded packages are skipped
+# (recreated by `npm install` from package-lock.json).
 worker/node_modules/
-worker/.env
+!worker/service-account.json
