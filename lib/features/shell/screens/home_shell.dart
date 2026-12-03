@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../cart/screens/cart_screen.dart';
+import '../../orders/screens/orders_screen.dart';
+import '../../profile/screens/profile_screen.dart';
+import '../widgets/app_drawer.dart';
+import '../widgets/menu_tab_navigator.dart';
+import '../widgets/shell_scope.dart';
+
+/// Signed-in home: Drawer + BottomNavigationBar + 4 tabs kept alive in an
+/// IndexedStack. (Banner ad and cart badge are added in M5 / M3.)
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
+  final _menuNavigatorKey = GlobalKey<NavigatorState>();
+  int _index = 0;
+
+  /// Android Back: 1) pop inside the Menu tab, 2) go back to the Menu tab,
+  /// 3) leave the app.
+  void _onBack(bool didPop) {
+    if (didPop) return;
+    if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
+      _scaffoldKey.currentState!.closeDrawer();
+    } else if (_index == 0 && (_menuNavigatorKey.currentState?.canPop() ?? false)) {
+      _menuNavigatorKey.currentState!.pop();
+    } else if (_index != 0) {
+      setState(() => _index = 0);
+    } else {
+      SystemNavigator.pop();
+    }
+  }
+
+  void _onTabTapped(int i) {
+    // Tapping Menu again while on Menu returns to the list.
+    if (i == 0 && _index == 0) _menuNavigatorKey.currentState?.popUntil((r) => r.isFirst);
+    setState(() => _index = i);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return PopScope(
+      canPop: false,
+      onPopInvoked: _onBack,
+      child: ShellScope(
+        openDrawer: () => _scaffoldKey.currentState?.openDrawer(),
+        child: Scaffold(
+          key: _scaffoldKey,
+          drawer: const AppDrawer(),
+          body: IndexedStack(
+            index: _index,
+            children: [
+              MenuTabNavigator(navigatorKey: _menuNavigatorKey),
+              const CartScreen(),
+              const OrdersScreen(),
+              const ProfileScreen(),
+            ],
+          ),
+          bottomNavigationBar: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
+            currentIndex: _index,
+            onTap: _onTabTapped,
+            items: [
+              BottomNavigationBarItem(icon: const Icon(Icons.restaurant_menu_outlined), activeIcon: const Icon(Icons.restaurant_menu), label: l.nav_menu),
+              BottomNavigationBarItem(icon: const Icon(Icons.shopping_cart_outlined), activeIcon: const Icon(Icons.shopping_cart), label: l.nav_cart),
+              BottomNavigationBarItem(icon: const Icon(Icons.receipt_long_outlined), activeIcon: const Icon(Icons.receipt_long), label: l.nav_orders),
+              BottomNavigationBarItem(icon: const Icon(Icons.person_outline), activeIcon: const Icon(Icons.person), label: l.nav_profile),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
