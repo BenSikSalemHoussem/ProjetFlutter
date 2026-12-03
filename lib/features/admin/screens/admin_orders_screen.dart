@@ -112,22 +112,21 @@ class _AdminOrderCard extends StatelessWidget {
             Text('${order.address} · ${order.phone}', style: theme.textTheme.bodySmall),
             if (order.note.isNotEmpty) Text('“${order.note}”', style: theme.textTheme.bodySmall),
             const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${formatMillimes(order.totalMillimes, lang)} · ${order.paymentStatus.label(l)}',
-                    style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
-                  ),
-                ),
-                if (next != null)
-                  FilledButton.tonalIcon(
-                    icon: const Icon(Icons.arrow_forward),
-                    label: Text(l.admin_moveTo(next.label(l))),
-                    onPressed: offline || busy ? null : () => _advance(context),
-                  ),
-              ],
+            Text(
+              '${formatMillimes(order.totalMillimes, lang)} · ${order.paymentStatus.label(l)}',
+              style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
             ),
+            if (next != null) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FilledButton.tonalIcon(
+                  icon: const Icon(Icons.arrow_forward),
+                  label: Text(l.admin_moveTo(next.label(l))),
+                  onPressed: offline || busy ? null : () => _advance(context),
+                ),
+              ),
+            ],
           ],
         ),
       ),

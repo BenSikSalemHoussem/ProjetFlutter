@@ -145,7 +145,7 @@
   "admin_tabOrders": "الطلبات",
   "admin_tabMeals": "الأطباق",
   "admin_noOrders": "لا توجد طلبات جارية",
-  "admin_moveTo": "{status}",
+  "admin_moveTo": "نقل إلى: {status}",
   "admin_confirmMove": "نقل هذا الطلب إلى «{status}»؟ سيرى الزبون ذلك.",
   "admin_moved": "الطلب رقم {number}: {status}",
   "admin_price": "السعر",

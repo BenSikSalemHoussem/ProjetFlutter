@@ -145,7 +145,7 @@
   "admin_tabOrders": "Commandes",
   "admin_tabMeals": "Plats",
   "admin_noOrders": "Aucune commande en cours",
-  "admin_moveTo": "{status}",
+  "admin_moveTo": "Passer à : {status}",
   "admin_confirmMove": "Passer cette commande à « {status} » ? Le client le verra.",
   "admin_moved": "Commande n° {number} : {status}",
   "admin_price": "Prix",

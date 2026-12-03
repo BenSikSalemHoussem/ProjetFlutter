@@ -246,7 +246,7 @@
   "admin_tabOrders": "Orders",
   "admin_tabMeals": "Meals",
   "admin_noOrders": "No open orders",
-  "admin_moveTo": "{status}",
+  "admin_moveTo": "Move to: {status}",
   "@admin_moveTo": {
     "placeholders": {
       "status": {
