@@ -65,6 +65,20 @@ npm run check -- <FCM_TOKEN>     # also sends a test push to one device
 The app prints its token in the log as `FCM_TOKEN=...`
 (`adb logcat | grep FCM_TOKEN`).
 
+4. Gemini (AI bonus): create a key at <https://aistudio.google.com/apikey> in a
+   separate Google project with **no billing** (free tier). Put it in
+   `worker/.env` (git-ignored):
+
+```bash
+GEMINI_API_KEY=...
+# optional, default gemini-flash-lite-latest (the larger model often answers 503 "high demand")
+GEMINI_MODEL=gemini-flash-lite-latest
+```
+
+```bash
+npm run check:ai                 # one Gemini request from the laptop
+```
+
 ## 5. Secrets
 
 | Secret | Where it lives | Never in |
