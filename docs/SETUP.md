@@ -1,0 +1,77 @@
+# Setup guide
+
+How to build and run the Foodorder app and its laptop worker on a new machine.
+
+## 1. Toolchain (versions that are known to work)
+
+| Tool | Version | Notes |
+| --- | --- | --- |
+| Flutter / Dart | 3.16.2 / 3.2.2 | Do not upgrade. Package versions in `pubspec.yaml` are pinned for this release. |
+| JDK for Gradle | Temurin 17 | Java 21 does not work with Gradle 7.x. Run `flutter config --jdk-dir "$(/usr/libexec/java_home -v 17)"` once. Undo with `flutter config --jdk-dir ""`. |
+| Gradle / AGP / Kotlin | 7.6.3 / 7.4.2 / 1.9.22 | Set in `android/gradle/wrapper/gradle-wrapper.properties` and `android/settings.gradle`. |
+| Android SDK | compile/target 34, min 23 | Core library desugaring is on (needed by `flutter_local_notifications`). |
+| Node.js | 20 or newer (tested on 24) | Only for the laptop worker. |
+| Firebase CLI | latest (`npm install -g firebase-tools`) | `firebase login` once. |
+
+Packages that must stay on older versions because newer ones use APIs that Flutter 3.16 does not have (`Color.r/g/b`, `WidgetState`, ...):
+
+- `flutter_stripe` 10.2.0 (11.x needs Flutter 3.27+).
+
+## 2. Run the app
+
+```bash
+flutter pub get
+flutter run            # debug on the connected emulator or phone
+flutter build apk      # release APK in build/app/outputs/flutter-apk/
+```
+
+In VS Code: open the folder, pick the device in the status bar, press F5.
+
+The debug keystore `android/app/debug.keystore` is committed on purpose. Every
+team member signs with the same key, so the single SHA-1 registered in Firebase
+works for everyone's Google Sign-In:
+
+- SHA-1 `23:A4:4E:26:FD:F4:98:49:15:D7:75:22:7F:A2:CD:49:73:46:3B:5F`
+- SHA-256 `2E:20:17:DC:68:7A:D3:A9:F7:C8:2B:B5:97:12:AE:8B:32:9B:81:88:D4:0B:1A:FA:9C:FE:D9:D2:0C:BD:D4:C1`
+
+## 3. Firebase project
+
+- Project id `foodorder-miniprojet`, free **Spark** plan (no Blaze, no card).
+- Firestore `(default)` database in `eur3`, production mode.
+- Auth providers: Email/Password and Google.
+- `android/app/google-services.json` and `lib/firebase_options.dart` are committed. They hold public client identifiers, not secrets.
+
+Because the Spark plan has no Cloud Functions, all server logic runs in the
+**laptop worker** (next section). See the "Decision update (2026-12-03)" in
+[the design](designs/food-ordering-app.md).
+
+## 4. Laptop worker
+
+The worker is a Node.js program that uses the Firebase Admin SDK. It must be
+running during the demo: it turns `orderRequests` into `orders`, sends push
+notifications, and (later) handles Stripe and AI requests.
+
+1. Firebase console → Project settings → Service accounts → **Generate new private key**.
+2. Save the file as `worker/service-account.json`. It is git-ignored (`service-account*.json`); never commit it, never put it in the app.
+3. Install and check:
+
+```bash
+cd worker
+npm install
+npm run check                    # Firestore write/read round trip
+npm run check -- <FCM_TOKEN>     # also sends a test push to one device
+```
+
+The app prints its token in the log as `FCM_TOKEN=...`
+(`adb logcat | grep FCM_TOKEN`).
+
+## 5. Secrets
+
+| Secret | Where it lives | Never in |
+| --- | --- | --- |
+| Service-account key | `worker/service-account.json` | git, APK |
+| Stripe secret key (`sk_test_...`) | `worker/.env` | git, APK |
+| Gemini API key | `worker/.env` | git, APK |
+| Stripe publishable key (`pk_test_...`) | app code | — (public by design) |
+
+Only Stripe **test mode** and Google **test** AdMob IDs are used.
