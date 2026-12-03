@@ -1,0 +1,6 @@
+# gen-l10n config. On Flutter 3.16 the generated code is imported from
+# package:flutter_gen/gen_l10n/app_localizations.dart (synthetic package).
+arb-dir: lib/core/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+nullable-getter: false
