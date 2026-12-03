@@ -71,6 +71,23 @@ npm run check -- <FCM_TOKEN>     # also sends a test push to one device
 The app prints its token in the log as `FCM_TOKEN=...`
 (`adb logcat | grep FCM_TOKEN`).
 
+3. Run the worker (keep this terminal open during the demo; orders are
+   refused as "server not answering" when it is stopped):
+
+```bash
+npm start                        # orderRequests -> orders (and pushes from M4)
+```
+
+Other worker commands:
+
+| Command | What it does |
+| --- | --- |
+| `npm run seed` (`-- --force`, `-- --dry-run`) | Writes `seed/menu.json` to `meals` (prices/availability kept unless `--force`) |
+| `npm run make-admin -- <email>` | Gives an existing account the admin role (`--create <name>` creates a demo account first, `--revoke` removes it) |
+| `npm run set-available -- <id> <true\|false>` | Flips one meal's availability |
+| `npm test` | Pricing and validation unit tests |
+| `npm run test:rules` | Firestore rules tests on the emulator (uses `npx firebase-tools@13.35.1`, which still runs on Java 17; firebase-tools 15 needs Java 21) |
+
 4. Gemini (AI bonus): create a key at <https://aistudio.google.com/apikey> in a
    separate Google project with **no billing** (free tier). Put it in
    `worker/.env` (committed, private repo only):

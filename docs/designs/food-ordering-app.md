@@ -682,6 +682,21 @@ What M2 did differently from Step 2 / 3.26–3.27, and why:
 - **Dev helper** `npm run set-available -- <id> <true|false>` in the worker, to test availability before the admin screen exists.
 - Verified on the phone (release APK, French): menu tabs, Hero, recipe, quantity, add morph, live "Unavailable" update and disabled Add. On the emulator: offline error + Retry, Arabic RTL. Unit tests: `test/menu/`.
 
+### Implementation notes (M3, 2026-12-03)
+
+What M3 did differently from Step 3, and why:
+- **No `functions/`**: `placeOrder` is `worker/src/orders.js` (one Firestore transaction: read request, meals and user; create `orders/{id}` with the request's id; mark the request `done` or `rejected` with a stable `errorCode`). `pricing.js` and `validate.js` are pure and unit-tested (`npm test`). `worker/src/index.js` (`npm start`) listens to `orderRequests` where `status == "pending"`.
+- **Request expiry is 30 s, not 2 minutes**, and the app waits 40 s. The request also carries `clientSentAt`: a request queued offline that reaches Firestore more than 30 s after it was sent is refused too. So the worker never creates an order after the app reported "server not answering".
+- **The app listens to the request document, not to `orders/{id}`**: reading a missing order fails the rules (`resource` is null), while the owner may read its own request.
+- **Order lines snapshot the names in 3 languages** (`name`, `nameFr`, `nameAr`; review N12) and the order stores `customerName` for the admin card, so the admin needs no access to other users' profiles. Duplicate meal lines are merged (N10).
+- **Rules** follow section 7, plus `orderRequests` (owner creates a `pending` request with an allow-listed set of fields and `createdAt == request.time`; owner reads; nobody updates/deletes). Status updates must also add exactly the new `statusTimestamps` key. 26 rules tests in `worker/test/rules.test.js` (`npm run test:rules`, with `npx firebase-tools@13.35.1` because the installed CLI 15 needs Java 21).
+- **Indexes**: only `orders(uid, createdAt desc)` and `orders(paymentStatus, createdAt desc)`; the `status` index was unused (I-M2).
+- **Connectivity moved to `core`** (`core/network/connectivity_service.dart`, Z8-M3): checkout and admin actions are disabled offline with a message.
+- **Card payment** is not offered yet (`paymentGateways` holds only `CashGateway`; the worker accepts only `cash` until B3).
+- **Forward references avoided (IB1)**: the local "order received" notification is added in M4, the interstitial ad in M5.
+- **Admin role** is granted with `npm run make-admin -- <email>` (test account in `docs/TEST_ACCOUNTS.md`).
+- Verified: CUJ 3 without push (emulator customer: validation errors, worker-computed total, Lottie confirmation, cart emptied, order in Active) and CUJ 4 without push (admin on the phone moved the order to "preparing"; the customer's tracking screen updated live). Admin price edit checked on the phone. Tests: 15 Flutter, 11 worker unit, 26 rules.
+
 ### Milestones and exit criteria
 
 | # | Content | Done when |
