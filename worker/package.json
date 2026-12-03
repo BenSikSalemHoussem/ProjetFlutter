@@ -9,7 +9,8 @@
   },
   "scripts": {
     "check": "node src/check.js",
-    "check:ai": "node --env-file=.env src/check-ai.js"
+    "check:ai": "node --env-file=.env src/check-ai.js",
+    "check:stripe": "node --env-file=.env src/check-stripe.js"
   },
   "dependencies": {
     "firebase-admin": "13.10.0"

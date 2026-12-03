@@ -79,12 +79,31 @@ GEMINI_MODEL=gemini-flash-lite-latest
 npm run check:ai                 # one Gemini request from the laptop
 ```
 
+5. Stripe (payment bonus, **test mode only**): Stripe account created with
+   "Sign up with Google", country France (Tunisia is not a Stripe country).
+   Dashboard → Developers → API keys → *Create a secret key* → "Building your
+   own integration" → "Full access – except sensitive operations" (cannot move
+   money out). Add both keys to `worker/.env`:
+
+```bash
+STRIPE_SECRET_KEY=rk_test_...        # secret: worker only
+STRIPE_PUBLISHABLE_KEY=pk_test_...   # public: also goes in the app
+```
+
+```bash
+npm run check:stripe             # creates a test PaymentIntent in TND and EUR
+```
+
+   Result (2026-12-03): **TND is refused** ("Invalid currency: tnd"), **EUR
+   works**. The app charges in EUR. Test card: `4242 4242 4242 4242`, any
+   future date, any CVC.
+
 ## 5. Secrets
 
 | Secret | Where it lives | Never in |
 | --- | --- | --- |
 | Service-account key | `worker/service-account.json` | git, APK |
-| Stripe secret key (`sk_test_...`) | `worker/.env` | git, APK |
+| Stripe secret key (`rk_test_...`) | `worker/.env` | git, APK |
 | Gemini API key | `worker/.env` | git, APK |
 | Stripe publishable key (`pk_test_...`) | app code | — (public by design) |
 
