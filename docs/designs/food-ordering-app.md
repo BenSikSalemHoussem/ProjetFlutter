@@ -83,7 +83,7 @@ Each goal can be checked during the demo.
 *   **Q1 — Deadline:** when is the presentation? This decides whether all three bonuses fit. The team asks the teacher.
 *   **Q2 — Local notification fallback:** does a local notification shown when an order is placed count as "a notification triggered by an in-app action", if the Cloud Function push fails on demo day? The team asks the teacher.
 *   **Q3 — Authorship:** how does the teacher check that each student built what they present? This decides how much each student must change or rewrite themselves.
-*   **Q5 — Payment provider and currency:** does a Stripe test account accept TND (3-decimal currency)? If not, charge in EUR in test mode and display TND, or switch to Konnect sandbox. To be checked in M0.
+*   **Q5 — Payment provider and currency:** does a Stripe test account accept TND (3-decimal currency)? If not, charge in EUR in test mode and display TND, or switch to Konnect sandbox. To be checked in M0. **Answered in M0 (2026-12-03): no.** Stripe refuses `tnd` ("Invalid currency"); a EUR test PaymentIntent works. The app charges in EUR and shows TND.
 *   **Q6 — Gemini billing:** does a Gemini key created in a separate, unbilled Google Cloud project stay on the free tier when called from a Cloud Function in the billed project? To be checked in M0.
 
 ## Critical User Journeys (CUJs)
@@ -416,7 +416,7 @@ sequenceDiagram
 ```
 
 - **Payment gateways:** `PaymentGateway` has two versions, `CashGateway` (mandatory, does nothing) and `StripeGateway` (bonus). The checkout screen only calls `gateway.pay(orderId)`.
-- **Currency:** TND if the Stripe test account accepts it, otherwise EUR in test mode while the UI still shows TND. This is decided in M0 (Q5).
+- **Currency:** EUR in test mode while the UI still shows TND (decided in M0: Stripe refuses TND; account country France because Tunisia is not a Stripe country). `STRIPE_CURRENCY=eur`.
 
 **AI assistant (bonus):**
 1. The app calls `aiSuggest(text, locale)`.
