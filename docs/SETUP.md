@@ -75,7 +75,7 @@ The app prints its token in the log as `FCM_TOKEN=...`
    refused as "server not answering" when it is stopped):
 
 ```bash
-npm start                        # orderRequests -> orders (and pushes from M4)
+npm start                        # orderRequests -> orders, and order status -> pushes
 ```
 
 Other worker commands:

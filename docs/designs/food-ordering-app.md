@@ -697,6 +697,31 @@ What M3 did differently from Step 3, and why:
 - **Admin role** is granted with `npm run make-admin -- <email>` (test account in `docs/TEST_ACCOUNTS.md`).
 - Verified: CUJ 3 without push (emulator customer: validation errors, worker-computed total, Lottie confirmation, cart emptied, order in Active) and CUJ 4 without push (admin on the phone moved the order to "preparing"; the customer's tracking screen updated live). Admin price edit checked on the phone. Tests: 15 Flutter, 11 worker unit, 26 rules.
 
+### Implementation notes (M4, 2026-12-09)
+
+- **Worker, not Cloud Functions.** `onOrderWritten` is an `orders` listener in
+  the laptop worker. It has no "before" state, so `decideNotifications(before,
+  after)` became `decideNotification(order, now)`: push the current status
+  unless it is in `notifiedStatuses` (written by the worker after sending) or
+  the change is older than 10 minutes (worker restarted after a stop; recorded
+  as handled, not sent). `notifyResult` keeps the last result for debugging.
+- **No admin push** (Z-M8). Admin screens update live.
+- **Tap routing (IB2, Z-M4).** `NotificationRouter` is the single owner. It
+  stores the tap and flushes only when `HomeShell` is attached with the same
+  uid as `data.uid`. The shell follows the uid in `build()`: right after a
+  sign-in the profile is still loading (found on the phone: background taps
+  did nothing after a logout/login). `detachShell` only clears its own
+  registration.
+- **Data map** of every push and local notification: `{type: "order_status",
+  orderId, status, uid}`; local payload = the same map as JSON.
+- **One tray entry per order:** FCM `android.notification.tag = orderId`
+  (Android id 0); local notifications use the same tag and id 0, so the push
+  replaces the local "order received" fallback and each new status replaces
+  the previous one.
+- **Verified on the phone (SM-S928B):** local + push "received", foreground
+  tap, background tap after logout/login, killed-app tap → tracking screen;
+  French texts from `users/{uid}.locale`.
+
 ### Milestones and exit criteria
 
 | # | Content | Done when |
