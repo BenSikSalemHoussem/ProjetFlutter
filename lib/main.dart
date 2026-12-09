@@ -26,13 +26,15 @@ Future<void> main() async {
 
   // Language and theme are read BEFORE the first frame: no flash.
   final settings = await SettingsProvider.load();
+  final push = PushService();
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider<SettingsProvider>.value(value: settings),
         ChangeNotifierProvider<ConnectivityService>(create: (_) => ConnectivityService()),
-        ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider(AuthService(), settings, PushService())),
+        Provider<PushService>.value(value: push),
+        ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider(AuthService(), settings, push)),
         // The menu follows the signed-in user: subscribes on sign-in, clears on logout.
         ChangeNotifierProxyProvider<AuthProvider, MenuProvider>(
           create: (_) => MenuProvider(MealsService()),

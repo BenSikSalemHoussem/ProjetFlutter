@@ -151,5 +151,7 @@
   "admin_price": "Prix",
   "admin_currentPrice": "Prix actuel : {price}",
   "admin_available": "Disponible",
-  "admin_saved": "Plat enregistré"
+  "admin_saved": "Plat enregistré",
+  "notif_receivedTitle": "Commande reçue",
+  "notif_receivedBody": "Nous avons bien reçu votre commande n° {number}."
 }

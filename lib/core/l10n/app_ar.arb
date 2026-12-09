@@ -151,5 +151,7 @@
   "admin_price": "السعر",
   "admin_currentPrice": "السعر الحالي: {price}",
   "admin_available": "متوفر",
-  "admin_saved": "تم حفظ الطبق"
+  "admin_saved": "تم حفظ الطبق",
+  "notif_receivedTitle": "تم استلام الطلب",
+  "notif_receivedBody": "استلمنا طلبك رقم {number}."
 }

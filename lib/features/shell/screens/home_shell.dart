@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
+import '../../auth/providers/auth_provider.dart';
 import '../../cart/providers/cart_provider.dart';
+import '../../notifications/notification_router.dart';
 import '../../cart/screens/cart_screen.dart';
 import '../../orders/screens/orders_screen.dart';
 import '../../profile/screens/profile_screen.dart';
@@ -24,6 +26,21 @@ class _HomeShellState extends State<HomeShell> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   final _menuNavigatorKey = GlobalKey<NavigatorState>();
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // The shell is on screen: a pending notification tap can now open its
+    // order (cold start, or the user just signed in).
+    final uid = context.read<AuthProvider>().user?.uid;
+    WidgetsBinding.instance.addPostFrameCallback((_) => NotificationRouter.instance.attachShell(uid));
+  }
+
+  @override
+  void dispose() {
+    NotificationRouter.instance.attachShell(null);
+    super.dispose();
+  }
 
   /// Android Back: 1) pop inside the Menu tab, 2) go back to the Menu tab,
   /// 3) leave the app.

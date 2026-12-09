@@ -283,5 +283,14 @@
     }
   },
   "admin_available": "Available",
-  "admin_saved": "Meal saved"
+  "admin_saved": "Meal saved",
+  "notif_receivedTitle": "Order received",
+  "notif_receivedBody": "We got your order #{number}. The kitchen starts soon.",
+  "@notif_receivedBody": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +14,7 @@ import '../../../core/widgets/snack.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../cart/providers/cart_provider.dart';
 import '../../menu/providers/menu_provider.dart';
+import '../../notifications/services/push_service.dart';
 import '../providers/orders_provider.dart';
 import '../services/payment_gateway.dart';
 
@@ -75,6 +78,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       if (error == Msg.pricesChanged || cart.isEmpty) Navigator.of(context).pop();
       return;
     }
+
+    // Local "order received" notification right away; the worker's push for
+    // the same order replaces it (same notification id).
+    final l = AppLocalizations.of(context);
+    final number = orderId.substring(0, orderId.length < 6 ? orderId.length : 6).toUpperCase();
+    unawaited(context.read<PushService>().showLocalOrderReceived(
+          orderId: orderId,
+          uid: auth.user?.uid ?? '',
+          title: l.notif_receivedTitle,
+          body: l.notif_receivedBody(number),
+        ));
 
     // Remember the delivery details when the profile had none.
     final user = auth.user;

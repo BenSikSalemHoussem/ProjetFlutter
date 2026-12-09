@@ -1,8 +1,9 @@
 // The laptop worker: keep it running during the demo (`npm start`).
 // It replaces the Cloud Functions the free Spark plan cannot run.
 //  - orderRequests (pending) -> orders  (placeOrder)
-//  - M4 adds: order changes -> FCM pushes (onOrderWritten)
-import { db, projectId } from './firebase.js';
+//  - order status changes -> FCM pushes  (onOrderWritten)
+import { db, messaging, projectId } from './firebase.js';
+import { notifyOrder } from './notifications.js';
 import { processOrderRequest } from './orders.js';
 
 const inFlight = new Set();
@@ -22,7 +23,7 @@ async function handle(id) {
   }
 }
 
-console.log(`Foodorder worker on project ${projectId}. Listening to orderRequests... (Ctrl+C to stop)`);
+console.log(`Foodorder worker on project ${projectId}. Listening to orderRequests and orders... (Ctrl+C to stop)`);
 
 // Old pending requests found at startup are refused as "expired" by the
 // validation (older than 30 s), so a backlog never turns into late orders.
@@ -39,3 +40,25 @@ db.collection('orderRequests')
       process.exit(1);
     },
   );
+
+// Pushes. Every order is seen once at startup; orders already pushed (or
+// changed more than 10 minutes ago) are skipped by decideNotification.
+const pushing = new Set();
+db.collection('orders').onSnapshot(
+  (snap) => {
+    for (const change of snap.docChanges()) {
+      if (change.type === 'removed') continue;
+      const key = `${change.doc.id}:${change.doc.get('status')}`;
+      if (pushing.has(key)) continue;
+      pushing.add(key);
+      notifyOrder(db, messaging, change.doc)
+        .then((line) => line && console.log(`${new Date().toLocaleTimeString()} ${line}`))
+        .catch((e) => console.error(`push for ${change.doc.id} failed:`, e))
+        .finally(() => pushing.delete(key));
+    }
+  },
+  (err) => {
+    console.error('orders listener error:', err);
+    process.exit(1);
+  },
+);

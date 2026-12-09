@@ -12,3 +12,6 @@ export const ADDRESS_MAX = 200;
 export const MAX_REQUEST_AGE_MS = 30_000;
 
 export const PAYMENT_METHODS = ['cash']; // 'card' is added by bonus B3.
+
+// Android channel created by the app (PushService.ordersChannel).
+export const NOTIFICATION_CHANNEL = 'orders_channel';
