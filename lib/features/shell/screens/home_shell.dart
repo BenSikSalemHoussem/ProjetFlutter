@@ -27,18 +27,23 @@ class _HomeShellState extends State<HomeShell> {
   final _menuNavigatorKey = GlobalKey<NavigatorState>();
   int _index = 0;
 
-  @override
-  void initState() {
-    super.initState();
-    // The shell is on screen: a pending notification tap can now open its
-    // order (cold start, or the user just signed in).
-    final uid = context.read<AuthProvider>().user?.uid;
-    WidgetsBinding.instance.addPostFrameCallback((_) => NotificationRouter.instance.attachShell(uid));
+  /// uid this shell last gave to NotificationRouter. Right after a sign-in
+  /// the profile is still loading (user == null), so the uid is followed in
+  /// build() instead of being read once in initState.
+  String? _routerUid;
+
+  void _syncRouter(String? uid) {
+    if (uid == _routerUid) return;
+    _routerUid = uid;
+    // After the frame: the shell is on screen, a pending tap can open its order.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) NotificationRouter.instance.attachShell(this, uid);
+    });
   }
 
   @override
   void dispose() {
-    NotificationRouter.instance.attachShell(null);
+    NotificationRouter.instance.detachShell(this);
     super.dispose();
   }
 
@@ -67,6 +72,7 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final cartCount = context.select<CartProvider, int>((c) => c.count);
+    _syncRouter(context.select<AuthProvider, String?>((a) => a.user?.uid));
     Widget cartIcon(IconData icon) => Badge(
           isLabelVisible: cartCount > 0,
           label: Text('$cartCount'),

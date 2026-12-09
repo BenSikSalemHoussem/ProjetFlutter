@@ -18,6 +18,7 @@ class NotificationRouter {
   static final NotificationRouter instance = NotificationRouter._();
 
   Map<String, String>? _pending;
+  Object? _shell;
   String? _shellUid;
 
   /// Push data: {type: "order_status", orderId, status, uid} (all strings).
@@ -28,11 +29,20 @@ class NotificationRouter {
     flush();
   }
 
-  /// Called by HomeShell once it is built (and with null when it goes away,
-  /// e.g. on logout).
-  void attachShell(String? uid) {
+  /// Called by HomeShell once it is on screen, and again when its user
+  /// changes (uid is null while the profile loads after a sign-in).
+  void attachShell(Object shell, String? uid) {
+    _shell = shell;
     _shellUid = uid;
     flush();
+  }
+
+  /// Called when that shell goes away (logout). A newer shell that attached
+  /// in the meantime is kept.
+  void detachShell(Object shell) {
+    if (!identical(shell, _shell)) return;
+    _shell = null;
+    _shellUid = null;
   }
 
   void flush() {

@@ -80,15 +80,14 @@ class PushService {
     }
   }
 
-  /// One notification id per order: a newer status replaces the older one,
-  /// and the FCM "received" push replaces the local fallback below
-  /// (onlyAlertOnce: no second sound).
-  static int _idFor(String orderId) => orderId.hashCode & 0x7fffffff;
-
+  /// One tray entry per order: Android identifies a notification by
+  /// (tag, id), and the worker's pushes use tag = orderId with id 0. Using
+  /// the same pair here, a newer status (local or pushed) replaces the
+  /// older one, and onlyAlertOnce avoids a second sound.
   static Future<void> _show(Map<String, dynamic> data, String title, String body) {
     final orderId = data['orderId']?.toString() ?? '';
     return _local.show(
-      _idFor(orderId),
+      0,
       title,
       body,
       NotificationDetails(
@@ -99,6 +98,7 @@ class PushService {
           importance: Importance.high,
           priority: Priority.high,
           onlyAlertOnce: true,
+          tag: orderId,
           styleInformation: BigTextStyleInformation(body),
         ),
       ),
