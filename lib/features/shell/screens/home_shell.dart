@@ -14,12 +14,13 @@ import '../widgets/app_drawer.dart';
 import '../widgets/menu_tab_navigator.dart';
 import '../widgets/shell_scope.dart';
 
-/// Signed-in home: Drawer + BottomNavigationBar + 4 tabs kept alive in an
-/// IndexedStack, with the cart count as a badge. (Banner ad: M5.)
 /// Lets a screen pushed over the shell choose the tab shown when it comes
 /// back (e.g. "Back to menu" after an order). 0 = Menu.
 final ValueNotifier<int> shellTabRequest = ValueNotifier<int>(-1);
 
+/// Signed-in home: Drawer + BottomNavigationBar + 4 tabs kept alive in an
+/// IndexedStack, with the cart count as a badge and the test banner ad
+/// under the tabs.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 

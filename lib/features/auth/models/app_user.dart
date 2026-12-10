@@ -19,7 +19,8 @@ class AppUser {
   final String? address;
   final String? locale;
 
-  /// True only when role == "admin", which is set by hand in the console.
+  /// True only when role == "admin". The app can never set it (rules); an
+  /// admin is made with `cd worker && npm run make-admin -- <email>`.
   final bool isAdmin;
 
   factory AppUser.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {

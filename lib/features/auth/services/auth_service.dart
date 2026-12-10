@@ -58,9 +58,14 @@ class AuthService {
     final ref = _userDoc(user.uid);
     final snap = await ref.get();
     if (!snap.exists) {
+      // Right after an e-mail sign-up this runs BEFORE the name is saved
+      // (createUser fires the auth listener at once). With merge, writing
+      // displayName: '' here could wipe the name saved by signUpWithEmail,
+      // so an empty name is never written.
+      final name = user.displayName?.trim() ?? '';
       await ref.set({
         'email': user.email ?? '',
-        'displayName': user.displayName ?? '',
+        if (name.isNotEmpty) 'displayName': name,
         'locale': locale,
         'createdAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
