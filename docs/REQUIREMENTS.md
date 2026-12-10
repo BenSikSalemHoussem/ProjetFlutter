@@ -29,7 +29,7 @@ All done and checked on the phone (M0–M5). Where each one is in the code and i
 
 ## Bonus (optional)
 - [ ] Online payment, full flow (cart → payment → confirmation) in test/sandbox mode (Stripe test, Konnect sandbox…), each transaction saved in Firestore
-- [x] AI / Machine Learning feature — Gemini meal suggestions through the worker, keyword fallback (B2, `lib/bonus/ai/README.md`)
+- [x] AI / Machine Learning feature — Gemini meal suggestions (the app calls Gemini with the Firestore menu), keyword fallback (B2, `lib/bonus/ai/README.md`)
 - [x] Local database (sqflite, Hive) for offline use — cart + 7-day recipe cache in sqflite, offline strip (B1, `lib/bonus/offline/README.md`)
 
 ## Constraints & decisions so far

@@ -74,23 +74,6 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // aiRequests/{id} (bonus B2): the customer's question to the AI
-    // assistant. The worker (Gemini key on the laptop) writes the answer on
-    // the same document. The rate limit lives in aiUsage, worker only.
-    match /aiRequests/{requestId} {
-      allow read: if signedIn() && resource.data.uid == request.auth.uid;
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['uid', 'text', 'locale', 'status', 'createdAt'])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.status == 'pending'
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.text is string
-        && request.resource.data.text.size() >= 1
-        && request.resource.data.text.size() <= 300
-        && request.resource.data.locale in ['fr', 'en', 'ar'];
-      allow update, delete: if false;
-    }
-
     // orders/{id}: created only by the worker. The customer reads their own
     // orders; the admin reads all and moves the status one step forward.
     match /orders/{orderId} {

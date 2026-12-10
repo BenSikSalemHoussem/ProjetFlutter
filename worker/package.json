@@ -14,7 +14,7 @@
     "seed": "node src/seed.js",
     "set-available": "node src/set-available.js",
     "start": "node --env-file=.env src/index.js",
-    "test": "node --test test/pricing.test.js test/notify.test.js test/ai.test.js",
+    "test": "node --test test/pricing.test.js test/notify.test.js",
     "test:rules": "npx -y firebase-tools@13.35.1 emulators:exec --only firestore --project demo-foodorder --config ../firebase.json \"node --test test/rules.test.js\"",
     "make-admin": "node src/make-admin.js"
   },

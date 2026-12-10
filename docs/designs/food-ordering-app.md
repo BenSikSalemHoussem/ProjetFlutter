@@ -760,14 +760,18 @@ What M3 did differently from Step 3, and why:
   `OfflineBanner` at the bottom of the shell (at the top it sat under the
   status bar). No feature flag: removal steps in `lib/bonus/offline/README.md`.
   Verified on the emulator with Wi-Fi and data off.
-- **B2 AI**, worker instead of a callable function: `aiRequests/{id}` written
-  by the app, answered by the worker (same pattern as orders). Gemini through
-  plain `fetch` (no SDK dependency), `responseSchema` for JSON output, ids
-  filtered against available meals, one retry on 503/429 (the free tier was
-  "overloaded" several times during development), keyword fallback. Quota
-  10/hour in `aiUsage/{uid}`. `npm start` now loads `worker/.env`.
-  Verified on the phone: French spicy-chicken request → 3 chicken dishes in
-  ~2 s; fallback with an empty key → 3 desserts.
+- **B2 AI**, simplified by the author: the app calls the Gemini REST API
+  directly (package `http`, no new dependency) instead of a function or the
+  worker. Author's reason: academic project, simplicity first. Accepted cost:
+  the key is in the APK (`lib/bonus/ai/gemini_key.dart`, revoke before going
+  public) and there is no per-user quota. The menu comes from Firestore
+  (MenuProvider, available meals) and is sent in the prompt;
+  `responseSchema` forces JSON; ids are filtered against the menu; one retry
+  on 503/429 (the free tier was "overloaded" several times during
+  development); keyword fallback in FR/EN/AR. A first worker version
+  (`aiRequests`) was built, then removed. `npm start` loads `worker/.env`.
+  Verified on the phone: French spicy-chicken request → chicken dishes with
+  French reasons.
 
 ### Milestones and exit criteria
 

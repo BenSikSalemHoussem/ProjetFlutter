@@ -13,13 +13,11 @@ Money is always an **int in millimes** (1 TND = 1000 millimes).
 | `meals` | TheMealDB `idMeal` | `name`, `nameFr`, `nameAr`, `category` (`Beef`, `Chicken`, `Seafood`, `Pasta`, `Dessert`), `thumbUrl`, `priceMillimes` (int > 0), `available` (bool), `updatedAt` | `npm run seed` (worker); an admin may change only `priceMillimes`, `available`, `updatedAt` |
 | `orderRequests` | auto ID | `uid`, `items` (1–30 × `{mealId, qty}`), `address`, `phone`, `note`, `paymentMethod` (`cash`), `status` (`pending` → `done`/`rejected`), `createdAt` (= server time), `clientSentAt`; set by the worker: `orderId`, `totalMillimes`, `errorCode`, `errorMealId`, `processedAt` | the customer creates (no price, no total: the rules refuse extra fields); the worker answers |
 | `orders` | **same ID as the request** | `uid`, `customerName`, `items` (`{mealId, name, nameFr, nameAr, unitPriceMillimes, qty}` — snapshots), `totalMillimes`, `address`, `phone`, `note`, `paymentMethod`, `status` (`received` → `preparing` → `on_the_way` → `delivered`), `paymentStatus` (`none` for cash; `pending`/`paid`/`failed` for card, bonus B3), `statusTimestamps` (map status → time), `createdAt`, `updatedAt`, `notifiedStatuses` (statuses already pushed), `notifyResult` (last push result, debugging) | the worker creates; an admin changes only `status` (one step forward), `statusTimestamps` (the new key only), `updatedAt`; the worker adds the push fields |
-| `aiRequests` | auto ID | `uid`, `text` (1–300), `locale`, `status` (`pending` → `done`/`rejected`), `createdAt`; set by the worker: `suggestions` (≤ 3 × `{mealId, reason}`), `source` (`ai`/`fallback`), `errorCode` (`rate-limited`, `expired`, `bad-text`), `processedAt` | the customer creates (B2); the worker answers |
-| `aiUsage` | uid | `count`, `windowStart` (10 questions per hour) | the worker only (no client access) |
 | `payments` | (bonus B3) | `orderId`, `uid`, `amount`, `currency`, `status`, `createdAt` | the worker only |
 
 **Read access** (`firestore.rules`, tested by `cd worker && npm run test:rules`):
 `users` owner or admin · `fcmTokens` owner · `meals` any signed-in user ·
-`orderRequests` owner · `aiRequests` owner · `orders` owner or admin · `payments` owner or admin · `aiUsage` nobody.
+`orderRequests` owner · `orders` owner or admin · `payments` owner or admin.
 No client can delete anything or create an order directly.
 
 **Indexes** (`firestore.indexes.json`): `orders(uid ↑, createdAt ↓)` for "my

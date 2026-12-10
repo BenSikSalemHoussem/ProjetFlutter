@@ -1,5 +1,6 @@
-/// App-wide constants. Secrets never go here: the Stripe secret key and the
-/// Gemini key live only in the laptop worker (worker/.env).
+/// App-wide constants. The Stripe secret key never goes here: it lives only
+/// in the laptop worker (worker/.env). The Gemini key (bonus B2) is in
+/// lib/bonus/ai/gemini_key.dart.
 class AppConfig {
   AppConfig._();
 

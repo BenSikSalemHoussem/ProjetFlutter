@@ -5,19 +5,16 @@ import 'package:provider/provider.dart';
 import '../../app/route_args.dart';
 import '../../app/routes.dart';
 import '../../core/network/connectivity_service.dart';
-import '../../core/network/server_exceptions.dart';
-import '../../core/utils/firebase_error_messages.dart';
 import '../../core/utils/money.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/snack.dart';
-import '../../features/auth/providers/auth_provider.dart';
 import '../../features/menu/models/meal.dart';
 import '../../features/menu/providers/menu_provider.dart';
 import '../../features/menu/widgets/meal_image.dart';
 import 'ai_service.dart';
 
 /// Bonus B2 (screen reached from the Drawer): the customer describes what
-/// they feel like eating, Gemini (through the worker) picks 1-3 dishes.
+/// they feel like eating; Gemini picks 1-3 dishes from the Firestore menu.
 class AiAssistantScreen extends StatefulWidget {
   const AiAssistantScreen({super.key, this.service});
 
@@ -48,37 +45,34 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
     final l = AppLocalizations.of(context);
-    final uid = context.read<AuthProvider>().user?.uid;
-    if (uid == null) return;
+    // The menu already read from Firestore; Gemini chooses only from it.
+    final meals = context.read<MenuProvider>().meals.where((m) => m.available).toList();
+    if (meals.isEmpty) {
+      showMessageSnack(context, l.ai_noResult);
+      return;
+    }
     setState(() {
       _sending = true;
       _visible = false;
     });
-    try {
-      final answer = await _service.ask(
-        uid: uid,
-        text: _text.text,
-        locale: Localizations.localeOf(context).languageCode,
-      );
-      if (!mounted) return;
-      setState(() => _results = answer.suggestions);
-      // Next frame: opacity 0 -> 1, so the cards fade in.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() => _visible = true);
-      });
-      if (answer.suggestions.isEmpty) {
-        showMessageSnack(context, l.ai_noResult);
-      } else if (answer.fromFallback) {
-        showMessageSnack(context, l.ai_fallbackInfo);
-      }
-    } on AiRejected catch (e) {
-      if (mounted) showMessageSnack(context, e.code == 'rate-limited' ? l.ai_rateLimited : l.ai_error);
-    } on ServerTimeout {
-      if (mounted) showMessageSnack(context, l.ai_serverTimeout);
-    } catch (e) {
-      if (mounted) showErrorSnack(context, messageForError(e));
-    } finally {
-      if (mounted) setState(() => _sending = false);
+    final answer = await _service.ask(
+      text: _text.text,
+      locale: Localizations.localeOf(context).languageCode,
+      meals: meals,
+    );
+    if (!mounted) return;
+    setState(() {
+      _sending = false;
+      _results = answer.suggestions;
+    });
+    // Next frame: opacity 0 -> 1, so the cards fade in.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _visible = true);
+    });
+    if (answer.suggestions.isEmpty) {
+      showMessageSnack(context, l.ai_noResult);
+    } else if (answer.fromFallback) {
+      showMessageSnack(context, l.ai_fallbackInfo);
     }
   }
 
