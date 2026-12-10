@@ -6,6 +6,8 @@ import 'package:provider/provider.dart';
 import '../../../app/route_args.dart';
 import '../../../app/routes.dart';
 import '../../../core/utils/money.dart';
+import '../../ads/services/ads_service.dart';
+import '../../shell/screens/home_shell.dart';
 import '../models/order.dart';
 import '../providers/orders_provider.dart';
 import '../widgets/order_lines.dart';
@@ -23,8 +25,20 @@ class OrderConfirmationScreen extends StatefulWidget {
 class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
   late final Stream<Order?> _order = context.read<OrdersProvider>().service.watchOrder(widget.args.orderId);
 
-  // M5 shows the interstitial test ad when this screen is closed.
-  void _backToMenu() => Navigator.of(context).popUntil((r) => r.settings.name == Routes.home || r.isFirst);
+  // Leaving this screen (either button or Back) shows the test interstitial,
+  // at most once per order.
+  void _showAd() => AdsService.instance.showInterstitialOnce(widget.args.orderId);
+
+  void _backToMenu() {
+    _showAd();
+    shellTabRequest.value = 0; // land on the Menu tab, not the (now empty) cart
+    Navigator.of(context).popUntil((r) => r.settings.name == Routes.home || r.isFirst);
+  }
+
+  void _track() {
+    _showAd();
+    Navigator.of(context).pushReplacementNamed(Routes.orderTracking, arguments: OrderArgs(widget.args.orderId));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,8 +95,7 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
                 Expanded(
                   child: FilledButton(
                     style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                    onPressed: () => Navigator.of(context)
-                        .pushReplacementNamed(Routes.orderTracking, arguments: OrderArgs(widget.args.orderId)),
+                    onPressed: _track,
                     child: Text(l.confirmation_track),
                   ),
                 ),

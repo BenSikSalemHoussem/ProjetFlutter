@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
+import '../../ads/widgets/banner_ad_widget.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../cart/providers/cart_provider.dart';
 import '../../notifications/notification_router.dart';
@@ -15,6 +16,10 @@ import '../widgets/shell_scope.dart';
 
 /// Signed-in home: Drawer + BottomNavigationBar + 4 tabs kept alive in an
 /// IndexedStack, with the cart count as a badge. (Banner ad: M5.)
+/// Lets a screen pushed over the shell choose the tab shown when it comes
+/// back (e.g. "Back to menu" after an order). 0 = Menu.
+final ValueNotifier<int> shellTabRequest = ValueNotifier<int>(-1);
+
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -42,7 +47,21 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    shellTabRequest.addListener(_onTabRequest);
+  }
+
+  void _onTabRequest() {
+    final i = shellTabRequest.value;
+    if (i < 0 || !mounted) return;
+    shellTabRequest.value = -1;
+    _onTabTapped(i);
+  }
+
+  @override
   void dispose() {
+    shellTabRequest.removeListener(_onTabRequest);
     NotificationRouter.instance.detachShell(this);
     super.dispose();
   }
@@ -86,13 +105,21 @@ class _HomeShellState extends State<HomeShell> {
         child: Scaffold(
           key: _scaffoldKey,
           drawer: const AppDrawer(),
-          body: IndexedStack(
-            index: _index,
+          body: Column(
             children: [
-              MenuTabNavigator(navigatorKey: _menuNavigatorKey),
-              const CartScreen(),
-              const OrdersScreen(),
-              const ProfileScreen(),
+              Expanded(
+                child: IndexedStack(
+                  index: _index,
+                  children: [
+                    MenuTabNavigator(navigatorKey: _menuNavigatorKey),
+                    const CartScreen(),
+                    const OrdersScreen(),
+                    const ProfileScreen(),
+                  ],
+                ),
+              ),
+              // Test banner ad, under the tabs' content (M5).
+              const BannerAdWidget(),
             ],
           ),
           bottomNavigationBar: BottomNavigationBar(

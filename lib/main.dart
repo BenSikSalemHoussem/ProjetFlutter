@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -5,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'app/app.dart';
 import 'core/network/connectivity_service.dart';
 import 'features/admin/providers/admin_provider.dart';
+import 'features/ads/services/ads_service.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/services/auth_service.dart';
 import 'features/cart/providers/cart_provider.dart';
@@ -23,6 +26,9 @@ Future<void> main() async {
 
   // Background push handler + Android notification channel.
   await PushService.init();
+
+  // AdMob (test IDs). Not awaited: ads never delay the first frame.
+  unawaited(AdsService.instance.init());
 
   // Language and theme are read BEFORE the first frame: no flash.
   final settings = await SettingsProvider.load();
