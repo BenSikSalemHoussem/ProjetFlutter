@@ -46,7 +46,7 @@ Status: ✅ done and checked on the phone · ⏳ not done yet.
 
 | Bonus | Where | Owner | Demo | Status |
 |---|---|---|---|---|
-| Local database (sqflite) | cart in `cart/services/cart_repository.dart` + `core/data/app_database.dart` (survives restarts) ✅; recipe cache + offline banner (B1) ⏳ | B | 4 | partly |
+| Local database (sqflite) for offline use (B1) | cart `cart/services/cart_repository.dart`; recipe cache `bonus/offline/cached_meal_db_api.dart` (table `meal_details`, 7 days); offline strip `core/widgets/offline_banner.dart`; see `lib/bonus/offline/README.md` | B | 4, 8 | ✅ |
 | AI feature | B2: meal suggestions by Gemini through the worker | D | — | ⏳ |
 | Online payment (Stripe test) + transactions in Firestore | B3: Stripe test mode through the worker, `payments` collection | C/D | — | ⏳ |
 
@@ -54,6 +54,6 @@ Status: ✅ done and checked on the phone · ⏳ not done yet.
 
 | Command | What |
 |---|---|
-| `flutter test` | validators, money (fr/en/ar), cuisine names, recipe parsing, meal model, cart provider, order status, notification router (36 tests) |
+| `flutter test` | validators, money (fr/en/ar), cuisine names, recipe parsing, recipe cache (B1), meal model, cart provider, order status, notification router (42 tests) |
 | `cd worker && npm test` | order pricing/validation, push decision and texts (18 tests) |
 | `cd worker && npm run test:rules` | Firestore rules on the emulator (26 tests) |

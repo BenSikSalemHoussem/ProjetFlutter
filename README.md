@@ -73,7 +73,7 @@ Test accounts (customer and admin): `ACCOUNTS.md`.
 ## Tests
 
 ```bash
-flutter analyze && flutter test            # 36 tests
+flutter analyze && flutter test            # 42 tests
 cd worker && npm test                       # 18 tests (pricing, pushes)
 cd worker && npm run test:rules             # 26 Firestore rules tests (emulator)
 ```

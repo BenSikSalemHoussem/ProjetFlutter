@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:provider/provider.dart';
 
 import '../../../app/route_args.dart';
 import '../../../core/utils/firebase_error_messages.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/async_view.dart';
+import '../../../bonus/offline/cached_meal_db_api.dart';
 import '../models/cuisine.dart';
 import '../models/meal.dart';
 import '../models/recipe.dart';
@@ -35,7 +37,8 @@ class MealDetailScreen extends StatefulWidget {
 }
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
-  late final MealDbApi _api = widget.api ?? HttpMealDbApi();
+  // Bonus B1: recipes cached on the phone, readable offline.
+  late final MealDbApi _api = widget.api ?? CachedMealDbApi();
 
   /// Created ONCE here, not in build(): otherwise every rebuild (theme,
   /// price change from Firestore...) would fire a new HTTP request.
@@ -195,6 +198,21 @@ class _RecipeSection extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (recipe.offlineCopyFrom != null)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(bottom: 8),
+                child: Row(
+                  children: [
+                    Icon(Icons.cloud_off, size: 16, color: theme.colorScheme.error),
+                    const SizedBox(width: 6),
+                    Text(
+                      l.meal_offlineCopy(DateFormat.yMMMd(Localizations.localeOf(context).toString())
+                          .format(recipe.offlineCopyFrom!)),
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+                    ),
+                  ],
+                ),
+              ),
             if (cuisine.isNotEmpty) Text(l.meal_area(cuisine), style: theme.textTheme.bodyMedium),
             const SizedBox(height: 16),
             Text(l.meal_ingredients, style: theme.textTheme.titleMedium),

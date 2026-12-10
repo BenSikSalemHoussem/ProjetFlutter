@@ -19,11 +19,13 @@ class HttpMealDbApi implements MealDbApi {
   static const _timeout = Duration(seconds: 10);
 
   @override
-  Future<Recipe> getRecipe(String id) async {
+  Future<Recipe> getRecipe(String id) async => Recipe.fromMealDbJson(await fetchRecipeJson(id));
+
+  /// The raw API body (the offline cache stores it as is).
+  Future<Map<String, dynamic>> fetchRecipeJson(String id) async {
     final uri = Uri.parse('${AppConfig.mealDbBaseUrl}/lookup.php?i=${Uri.encodeQueryComponent(id)}');
     final response = await _client.get(uri).timeout(_timeout);
     if (response.statusCode != 200) throw ApiException(response.statusCode);
-    final body = jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
-    return Recipe.fromMealDbJson(body);
+    return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
   }
 }

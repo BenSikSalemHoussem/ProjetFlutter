@@ -51,7 +51,9 @@ Each step names what to show and the requirement it proves (see
 - *Commandes* tab: **TabBar** *En cours* / *Passées*, tap an order → tracking.
 - *Profil* tab: name, phone, address (validated form).
 
-**8. Bonuses** (when done): offline (B1), AI suggestions (B2), Stripe test payment (B3).
+**8. Bonuses**
+- **Offline (B1)**: open two meals online. Airplane mode on → red strip *Hors ligne* at the bottom; menu and photos still shown; an already-opened meal shows its recipe (sqflite cache); a new one shows *Pas de connexion Internet* + *Réessayer*. Airplane mode off → strip disappears, *Réessayer* works.
+- AI suggestions (B2), Stripe test payment (B3): when done.
 
 ## If something goes wrong
 

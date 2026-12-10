@@ -7,6 +7,7 @@ class Recipe {
     required this.area,
     required this.youtubeUrl,
     required this.ingredients,
+    this.offlineCopyFrom,
   });
 
   final String id;
@@ -14,6 +15,19 @@ class Recipe {
   final String area;
   final String youtubeUrl;
   final List<Ingredient> ingredients;
+
+  /// Set when the network failed and an older cached copy is shown instead
+  /// (bonus B1): the date that copy was downloaded.
+  final DateTime? offlineCopyFrom;
+
+  Recipe asOfflineCopy(DateTime fetchedAt) => Recipe(
+        id: id,
+        instructions: instructions,
+        area: area,
+        youtubeUrl: youtubeUrl,
+        ingredients: ingredients,
+        offlineCopyFrom: fetchedAt,
+      );
 
   /// Parses the raw API body. TheMealDB answers `{"meals": null}` for an
   /// unknown id: that becomes [RecipeNotFound].

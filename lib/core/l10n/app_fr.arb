@@ -153,5 +153,7 @@
   "admin_available": "Disponible",
   "admin_saved": "Plat enregistré",
   "notif_receivedTitle": "Commande reçue",
-  "notif_receivedBody": "Nous avons bien reçu votre commande n° {number}."
+  "notif_receivedBody": "Nous avons bien reçu votre commande n° {number}.",
+  "offline_banner": "Hors ligne : menu et recettes en cache",
+  "meal_offlineCopy": "Copie hors ligne du {date}"
 }

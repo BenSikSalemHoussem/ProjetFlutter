@@ -30,7 +30,7 @@ All done and checked on the phone (M0–M5). Where each one is in the code and i
 ## Bonus (optional)
 - [ ] Online payment, full flow (cart → payment → confirmation) in test/sandbox mode (Stripe test, Konnect sandbox…), each transaction saved in Firestore
 - [ ] AI / Machine Learning feature
-- [ ] Local database (sqflite, Hive) for offline use — partly: the cart is in sqflite (survives restarts); recipe cache + offline banner come with bonus B1
+- [x] Local database (sqflite, Hive) for offline use — cart + 7-day recipe cache in sqflite, offline strip (B1, `lib/bonus/offline/README.md`)
 
 ## Constraints & decisions so far
 - Flutter **3.16.2 / Dart 3.2.2** is kept (no upgrade) → packages must be pinned to versions compatible with Dart 3.2.

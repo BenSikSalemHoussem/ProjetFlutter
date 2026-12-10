@@ -292,5 +292,14 @@
         "type": "String"
       }
     }
+  },
+  "offline_banner": "Offline: cached menu and recipes",
+  "meal_offlineCopy": "Offline copy from {date}",
+  "@meal_offlineCopy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

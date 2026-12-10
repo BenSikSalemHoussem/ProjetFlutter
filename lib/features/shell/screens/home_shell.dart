@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/widgets/offline_banner.dart';
 import '../../ads/widgets/banner_ad_widget.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../cart/providers/cart_provider.dart';
@@ -119,6 +120,9 @@ class _HomeShellState extends State<HomeShell> {
                   ],
                 ),
               ),
+              // Bonus B1: "offline" strip, animated. At the bottom: at the top
+              // it would sit under the status bar (each tab has its own AppBar).
+              const OfflineBanner(),
               // Test banner ad, under the tabs' content (M5).
               const BannerAdWidget(),
             ],

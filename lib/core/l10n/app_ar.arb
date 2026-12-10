@@ -153,5 +153,7 @@
   "admin_available": "متوفر",
   "admin_saved": "تم حفظ الطبق",
   "notif_receivedTitle": "تم استلام الطلب",
-  "notif_receivedBody": "استلمنا طلبك رقم {number}."
+  "notif_receivedBody": "استلمنا طلبك رقم {number}.",
+  "offline_banner": "غير متصل: القائمة والوصفات المحفوظة",
+  "meal_offlineCopy": "نسخة محفوظة بتاريخ {date}"
 }
