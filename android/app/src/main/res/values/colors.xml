@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as AppTheme.seed: tint of the notification icon. -->
+    <color name="notification_color">#E65100</color>
+    <!-- Background of the adaptive app icon. -->
+    <color name="ic_launcher_background">#E65100</color>
+</resources>

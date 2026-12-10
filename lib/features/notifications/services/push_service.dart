@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../firebase_options.dart';
 import '../notification_router.dart';
 
@@ -46,7 +47,7 @@ class PushService {
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
     await _local.initialize(
-      const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+      const InitializationSettings(android: AndroidInitializationSettings('ic_stat_notification')),
       // Tap on a notification shown by the app itself (foreground path).
       onDidReceiveNotificationResponse: (response) => _routePayload(response.payload),
     );
@@ -99,6 +100,7 @@ class PushService {
           priority: Priority.high,
           onlyAlertOnce: true,
           tag: orderId,
+          color: AppTheme.seed,
           styleInformation: BigTextStyleInformation(body),
         ),
       ),
