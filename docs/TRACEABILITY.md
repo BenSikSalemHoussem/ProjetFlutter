@@ -26,7 +26,7 @@ Status: ✅ done and checked on the phone · ⏳ not done yet.
 | Drawer | `shell/widgets/app_drawer.dart` | C | 2, 6 | ✅ |
 | BottomNavigationBar | `shell/screens/home_shell.dart` (4 tabs, cart badge) | C | 3, 4 | ✅ |
 | TabBar | `menu/screens/menu_screen.dart` (categories), `orders/screens/orders_screen.dart` (active/past), `admin/screens/admin_orders_screen.dart` (orders/meals) | B/C/D | 3, 7, 6 | ✅ |
-| ≥ 10 distinct screens | 16: splash, login, sign-up, forgot password, menu, meal detail, cart, checkout, order confirmation, orders, order tracking, profile, settings, admin orders, admin meal edit, home shell | all | whole demo | ✅ |
+| ≥ 10 distinct screens | 17 (with the AI assistant): splash, login, sign-up, forgot password, menu, meal detail, cart, checkout, order confirmation, orders, order tracking, profile, settings, admin orders, admin meal edit, home shell | all | whole demo | ✅ |
 | Hero | `menu/widgets/meal_card.dart` → `meal_detail_screen.dart` (photo) | B | 3 | ✅ |
 | AnimatedContainer | add-to-cart button (`meal_detail_screen.dart`), cart total bar (`cart_screen.dart`), status stepper (`orders/widgets/status_stepper.dart`), settings | B/C/A | 3, 4, 6 | ✅ |
 | AnimatedOpacity | unavailable meal (`meal_card.dart`), login fade-in (`login_screen.dart`), stepper timestamps | B/A/C | 1, 3, 6 | ✅ |
@@ -47,13 +47,13 @@ Status: ✅ done and checked on the phone · ⏳ not done yet.
 | Bonus | Where | Owner | Demo | Status |
 |---|---|---|---|---|
 | Local database (sqflite) for offline use (B1) | cart `cart/services/cart_repository.dart`; recipe cache `bonus/offline/cached_meal_db_api.dart` (table `meal_details`, 7 days); offline strip `core/widgets/offline_banner.dart`; see `lib/bonus/offline/README.md` | B | 4, 8 | ✅ |
-| AI feature | B2: meal suggestions by Gemini through the worker | D | — | ⏳ |
+| AI feature (B2) | Gemini meal suggestions: `bonus/ai/ai_assistant_screen.dart`, `ai_service.dart`; worker `src/ai.js`, `aiPrompt.js`, `aiSuggest.js` (keyword fallback); see `lib/bonus/ai/README.md` | D | 8 | ✅ |
 | Online payment (Stripe test) + transactions in Firestore | B3: Stripe test mode through the worker, `payments` collection | C/D | — | ⏳ |
 
 ## Tests
 
 | Command | What |
 |---|---|
-| `flutter test` | validators, money (fr/en/ar), cuisine names, recipe parsing, recipe cache (B1), meal model, cart provider, order status, notification router (42 tests) |
-| `cd worker && npm test` | order pricing/validation, push decision and texts (18 tests) |
-| `cd worker && npm run test:rules` | Firestore rules on the emulator (26 tests) |
+| `flutter test` | validators, money (fr/en/ar), cuisine names, recipe parsing, recipe cache (B1), meal model, cart provider, order status, notification router (45 tests) |
+| `cd worker && npm test` | order pricing/validation, push decision and texts, AI filter/fallback/prompt (25 tests) |
+| `cd worker && npm run test:rules` | Firestore rules on the emulator (30 tests) |

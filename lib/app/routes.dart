@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../bonus/ai/ai_assistant_screen.dart';
 import '../features/admin/screens/admin_meal_edit_screen.dart';
 import '../features/admin/screens/admin_orders_screen.dart';
 import '../features/auth/screens/forgot_password_screen.dart';
@@ -34,6 +35,7 @@ class Routes {
   static const settings = '/settings';
   static const adminOrders = '/admin/orders';
   static const adminMealEdit = '/admin/meal-edit';
+  static const aiAssistant = '/ai'; // bonus B2
 }
 
 /// Builds every root route and reads its typed argument.
@@ -64,6 +66,8 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
       page = const AdminOrdersScreen();
     case Routes.adminMealEdit:
       page = AdminMealEditScreen(args: settings.arguments as MealArgs);
+    case Routes.aiAssistant:
+      page = const AiAssistantScreen();
     default:
       page = const _NotFoundScreen();
   }

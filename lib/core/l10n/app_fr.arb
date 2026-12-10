@@ -155,5 +155,19 @@
   "notif_receivedTitle": "Commande reçue",
   "notif_receivedBody": "Nous avons bien reçu votre commande n° {number}.",
   "offline_banner": "Hors ligne : menu et recettes en cache",
-  "meal_offlineCopy": "Copie hors ligne du {date}"
+  "meal_offlineCopy": "Copie hors ligne du {date}",
+  "drawer_ai": "Assistant IA",
+  "ai_title": "Une envie ?",
+  "ai_intro": "Décrivez ce qui vous ferait plaisir : l'assistant choisit des plats de notre menu.",
+  "ai_hint": "Votre envie",
+  "ai_send": "Proposer des plats",
+  "ai_thinking": "Réflexion…",
+  "ai_example1": "Quelque chose d'épicé avec du poulet",
+  "ai_example2": "Un plat léger",
+  "ai_example3": "Un dessert sucré",
+  "ai_fallbackInfo": "L'IA n'est pas disponible pour le moment : ces plats correspondent à vos mots.",
+  "ai_noResult": "Aucun plat trouvé. Essayez d'autres mots.",
+  "ai_rateLimited": "Vous avez beaucoup demandé ! Réessayez dans une heure.",
+  "ai_error": "L'assistant n'a pas pu répondre. Réessayez.",
+  "ai_serverTimeout": "Le serveur du restaurant ne répond pas. Réessayez dans un instant."
 }

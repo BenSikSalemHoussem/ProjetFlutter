@@ -753,6 +753,22 @@ What M3 did differently from Step 3, and why:
   READMEs for every module, root `README.md` with screenshots, requirements
   ticked. Tests: 36 Flutter (validators, money fr/en/ar, cuisine added).
 
+### Implementation notes (B1 + B2, 2026-12-10)
+
+- **B1 offline**: `CachedMealDbApi` (7-day sqflite cache of the raw TheMealDB
+  JSON, older copy marked "Copie hors ligne du …" when the network fails),
+  `OfflineBanner` at the bottom of the shell (at the top it sat under the
+  status bar). No feature flag: removal steps in `lib/bonus/offline/README.md`.
+  Verified on the emulator with Wi-Fi and data off.
+- **B2 AI**, worker instead of a callable function: `aiRequests/{id}` written
+  by the app, answered by the worker (same pattern as orders). Gemini through
+  plain `fetch` (no SDK dependency), `responseSchema` for JSON output, ids
+  filtered against available meals, one retry on 503/429 (the free tier was
+  "overloaded" several times during development), keyword fallback. Quota
+  10/hour in `aiUsage/{uid}`. `npm start` now loads `worker/.env`.
+  Verified on the phone: French spicy-chicken request → 3 chicken dishes in
+  ~2 s; fallback with an empty key → 3 desserts.
+
 ### Milestones and exit criteria
 
 | # | Content | Done when |

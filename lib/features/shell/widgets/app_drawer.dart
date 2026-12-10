@@ -42,6 +42,12 @@ class AppDrawer extends StatelessWidget {
             title: Text(l.drawer_settings),
             onTap: () => openRoot(Routes.settings),
           ),
+          // Bonus B2: AI meal suggestions.
+          ListTile(
+            leading: const Icon(Icons.auto_awesome_outlined),
+            title: Text(l.drawer_ai),
+            onTap: () => openRoot(Routes.aiAssistant),
+          ),
           if (auth.isAdmin)
             ListTile(
               leading: const Icon(Icons.admin_panel_settings_outlined),

@@ -301,5 +301,19 @@
         "type": "String"
       }
     }
-  }
+  },
+  "drawer_ai": "AI assistant",
+  "ai_title": "What do you feel like?",
+  "ai_intro": "Describe what you feel like eating; the assistant picks dishes from our menu.",
+  "ai_hint": "Your wish",
+  "ai_send": "Suggest dishes",
+  "ai_thinking": "Thinking…",
+  "ai_example1": "Something spicy with chicken",
+  "ai_example2": "A light dish",
+  "ai_example3": "A sweet dessert",
+  "ai_fallbackInfo": "The AI is not available right now: these dishes match your words.",
+  "ai_noResult": "No dish found. Try other words.",
+  "ai_rateLimited": "You asked a lot! Try again in an hour.",
+  "ai_error": "The assistant could not answer. Try again.",
+  "ai_serverTimeout": "The restaurant server is not answering. Try again in a moment."
 }

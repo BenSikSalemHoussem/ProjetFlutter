@@ -1,7 +1,7 @@
 # Handoff: where the project is and what comes next
 
 Open this file in a new Claude Code session and say:
-"read HANDOFF.md and continue" (next: bonuses B1–B3, or demo rehearsal).
+"read HANDOFF.md and continue" (next: bonus B3 Stripe, or demo rehearsal).
 
 Last update: 2026-12-10, after M5 (branch `develop`). All mandatory requirements are done.
 
@@ -60,9 +60,9 @@ Academic Flutter food-ordering app (team of 4, each student presents a module).
 
 ```bash
 flutter analyze                      # must say "No issues found!"
-flutter test                         # 36 tests
-cd worker && npm test                # 18 tests (pricing + push decision)
-cd worker && npm run test:rules      # 26 Firestore rules tests (emulator)
+flutter test                         # 45 tests
+cd worker && npm test                # 25 tests (pricing, push decision, AI)
+cd worker && npm run test:rules      # 30 Firestore rules tests (emulator)
 cd worker && npm start               # REQUIRED to place orders and get pushes
 cd worker && npm run make-admin -- <email> [--create <name> | --revoke]
 flutter build apk --release
@@ -105,6 +105,8 @@ flutter build apk --release
 | **M2** | 40 seeded meals (no pork/alcohol, FR/AR names, TND prices), menu by category (TabBar, Hero), meal detail (TheMealDB recipe via http), live availability | phone + emulator |
 | **M3** | sqflite cart (badge, swipe + Undo, animated total), checkout through the worker (price refresh, offline guard, validated form, profile prefill), confirmation (Lottie), orders tabs, live tracking stepper, admin orders (advance status) and meals (price/availability), full rules + tests | emulator (customer) + phone (admin) |
 | **M5** | Test banner (shell) + interstitial (after confirmation, once per order); app + notification icon; cuisine names translated/corrected; sign-up name race fixed; tests for validators/money/cuisine; docs: TRACEABILITY, DATA_MODEL, DEMO_SCRIPT, all module READMEs, root README with screenshots, requirements ticked | phone (ads, icon, cuisine) |
+| **B1** | Offline: 7-day recipe cache in sqflite, offline strip | emulator (Wi-Fi + data off) |
+| **B2** | AI assistant: Gemini via the worker (`aiRequests`), keyword fallback, 10/hour | phone (AI answer + fallback) |
 | **M4** | Worker pushes on each status in the customer's language, dead tokens removed, no double push after restart; `NotificationRouter` single owner of taps (app open / background / killed → tracking screen); local "order received" right after checkout replaced by the push (one tray entry per order); token deleted on logout | phone: all 3 tap paths, incl. after logout/login |
 
 Device state at handoff: phone signed in as the test **customer**; worker
