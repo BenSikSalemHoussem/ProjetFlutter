@@ -15,3 +15,10 @@ export const PAYMENT_METHODS = ['cash']; // 'card' is added by bonus B3.
 
 // Android channel created by the app (PushService.ordersChannel).
 export const NOTIFICATION_CHANNEL = 'orders_channel';
+
+// AI assistant (bonus B2).
+export const AI_TEXT_MAX = 300;
+export const AI_PER_HOUR = 10; // questions per user per hour
+export const AI_TIMEOUT_MS = 12_000; // Gemini call; the app waits 30 s in total
+export const AI_MAX_SUGGESTIONS = 3;
+export const AI_LOCALES = ['fr', 'en', 'ar'];

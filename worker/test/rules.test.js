@@ -37,6 +37,7 @@ beforeEach(async () => {
     await setDoc(doc(db, 'meals/m1'), meal);
     await setDoc(doc(db, 'orders/o1'), order);
     await setDoc(doc(db, 'orderRequests/r1'), { uid: 'alice', status: 'pending' });
+    await setDoc(doc(db, 'aiRequests/q1'), { uid: 'alice', text: 'x', locale: 'fr', status: 'done' });
   });
 });
 
@@ -128,6 +129,26 @@ describe('orders', () => {
     await assertFails(updateDoc(doc(as('admin'), 'orders/o1'), { status: 'received', 'statusTimestamps.received': serverTimestamp() }));
   });
   test('nobody deletes an order', () => assertFails(deleteDoc(doc(as('admin'), 'orders/o1'))));
+});
+
+describe('aiRequests (bonus B2)', () => {
+  const ask = (uid, extra = {}) => ({ uid, text: 'quelque chose de piquant', locale: 'fr', status: 'pending', createdAt: serverTimestamp(), ...extra });
+  test('a customer asks a question', () => assertSucceeds(addDoc(collection(as('alice'), 'aiRequests'), ask('alice'))));
+  test('not for someone else, not already answered, no extra field', async () => {
+    await assertFails(addDoc(collection(as('alice'), 'aiRequests'), ask('bob')));
+    await assertFails(addDoc(collection(as('alice'), 'aiRequests'), ask('alice', { status: 'done' })));
+    await assertFails(addDoc(collection(as('alice'), 'aiRequests'), ask('alice', { suggestions: [] })));
+  });
+  test('text 1-300 characters, locale fr/en/ar', async () => {
+    await assertFails(addDoc(collection(as('alice'), 'aiRequests'), ask('alice', { text: '' })));
+    await assertFails(addDoc(collection(as('alice'), 'aiRequests'), ask('alice', { text: 'x'.repeat(301) })));
+    await assertFails(addDoc(collection(as('alice'), 'aiRequests'), ask('alice', { locale: 'de' })));
+  });
+  test('owner reads the answer, others do not; nobody changes it', async () => {
+    await assertSucceeds(getDoc(doc(as('alice'), 'aiRequests/q1')));
+    await assertFails(getDoc(doc(as('bob'), 'aiRequests/q1')));
+    await assertFails(updateDoc(doc(as('alice'), 'aiRequests/q1'), { status: 'pending' }));
+  });
 });
 
 describe('payments and everything else', () => {

@@ -2,7 +2,9 @@
 // It replaces the Cloud Functions the free Spark plan cannot run.
 //  - orderRequests (pending) -> orders  (placeOrder)
 //  - order status changes -> FCM pushes  (onOrderWritten)
+//  - aiRequests (pending) -> Gemini suggestions  (aiSuggest, bonus B2)
 import { db, messaging, projectId } from './firebase.js';
+import { processAiRequest } from './ai.js';
 import { notifyOrder } from './notifications.js';
 import { processOrderRequest } from './orders.js';
 
@@ -23,7 +25,7 @@ async function handle(id) {
   }
 }
 
-console.log(`Foodorder worker on project ${projectId}. Listening to orderRequests and orders... (Ctrl+C to stop)`);
+console.log(`Foodorder worker on project ${projectId}. Listening to orderRequests, orders and aiRequests... (Ctrl+C to stop)`);
 
 // Old pending requests found at startup are refused as "expired" by the
 // validation (older than 30 s), so a backlog never turns into late orders.
@@ -62,3 +64,24 @@ db.collection('orders').onSnapshot(
     process.exit(1);
   },
 );
+
+// AI assistant (bonus B2): answer each pending question once.
+const asking = new Set();
+db.collection('aiRequests')
+  .where('status', '==', 'pending')
+  .onSnapshot(
+    (snap) => {
+      for (const change of snap.docChanges()) {
+        if (change.type !== 'added' || asking.has(change.doc.id)) continue;
+        asking.add(change.doc.id);
+        processAiRequest(db, change.doc.id)
+          .then((line) => line && console.log(`${new Date().toLocaleTimeString()} ${line}`))
+          .catch((e) => console.error(`ai request ${change.doc.id} failed:`, e))
+          .finally(() => asking.delete(change.doc.id));
+      }
+    },
+    (err) => {
+      console.error('aiRequests listener error:', err);
+      process.exit(1);
+    },
+  );
