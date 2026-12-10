@@ -1,9 +1,9 @@
 # Handoff: where the project is and what comes next
 
 Open this file in a new Claude Code session and say:
-"read HANDOFF.md and continue" (next: bonus B3 Stripe, or demo rehearsal).
+"read HANDOFF.md and continue" (next: demo rehearsal; all requirements and bonuses are done).
 
-Last update: 2026-12-10, after M5 (branch `develop`). All mandatory requirements are done.
+Last update: 2026-12-10, after B3 (branch `develop`). All mandatory requirements and the three bonuses are done.
 
 ---
 
@@ -61,8 +61,8 @@ Academic Flutter food-ordering app (team of 4, each student presents a module).
 ```bash
 flutter analyze                      # must say "No issues found!"
 flutter test                         # 49 tests
-cd worker && npm test                # 18 tests (pricing + push decision)
-cd worker && npm run test:rules      # 26 Firestore rules tests (emulator)
+cd worker && npm test                # 23 tests (pricing, push decision, payments)
+cd worker && npm run test:rules      # 30 Firestore rules tests (emulator)
 cd worker && npm start               # REQUIRED to place orders and get pushes
 cd worker && npm run make-admin -- <email> [--create <name> | --revoke]
 flutter build apk --release
@@ -107,6 +107,7 @@ flutter build apk --release
 | **M5** | Test banner (shell) + interstitial (after confirmation, once per order); app + notification icon; cuisine names translated/corrected; sign-up name race fixed; tests for validators/money/cuisine; docs: TRACEABILITY, DATA_MODEL, DEMO_SCRIPT, all module READMEs, root README with screenshots, requirements ticked | phone (ads, icon, cuisine) |
 | **B1** | Offline: 7-day recipe cache in sqflite, offline strip | emulator (Wi-Fi + data off) |
 | **B2** | AI assistant: the app calls Gemini directly with the Firestore menu, keyword fallback | phone (AI answer + fallback) |
+| **B3** | Stripe test card payment via the worker (`paymentRequests`, EUR at 3.4 TND/€, `payments` doc, Pay now button, 2-minute sweep: paid after app kill / failed after 30 min) | phone (paid with 4242) + sweep (failed after 30 min) |
 | **M4** | Worker pushes on each status in the customer's language, dead tokens removed, no double push after restart; `NotificationRouter` single owner of taps (app open / background / killed → tracking screen); local "order received" right after checkout replaced by the push (one tray entry per order); token deleted on logout | phone: all 3 tap paths, incl. after logout/login |
 
 Device state at handoff: phone signed in as the test **customer**; worker
@@ -133,9 +134,9 @@ See the "Implementation notes (M5)" in the design doc. Open points:
 - **B2 AI** (done): the app calls Gemini directly (key in
   `lib/bonus/ai/gemini_key.dart`, revoke before going public), with the menu
   read from Firestore, and a keyword fallback. Exit: CUJ 7.
-- **B3 Card payment**: Stripe test mode via the worker (EUR charge, TND
-  shown), `payments` document, order visible/pushed only once paid (the
-  push decision already skips unpaid card orders). Exit: CUJ 8.
+- **B3 Card payment** (done): see `lib/bonus/payment/README.md`. Not yet
+  tested on a device: closing the sheet then paying with "Payer maintenant"
+  (unit and rules tests cover it). Exit: CUJ 8 passed.
 
 Design steps that mention Cloud Functions (`functions/...`) are rewritten
 for the worker when each milestone starts (see the M3/M4 implementation

@@ -773,6 +773,18 @@ What M3 did differently from Step 3, and why:
   Verified on the phone: French spicy-chicken request → chicken dishes with
   French reasons.
 
+- **B3 Stripe**, worker instead of callables: `paymentRequests/{id}`
+  (`start` → PaymentIntent, `confirm` → check) answered by the worker; plain
+  `fetch` to the Stripe REST API (no SDK). The account rejects
+  `payment_method_types` ("managed from the Dashboard"), so intents use
+  `automatic_payment_methods` with `allow_redirects=never`. EUR at a fixed
+  3.4 TND/€. No app-side recovery hook: a 2-minute worker sweep replaces
+  `confirmPendingPayments` (paid after app kill, failed after 30 min).
+  Publishable key hardcoded in AppConfig (public) instead of `--dart-define`.
+  Verified on the phone: 38 TND order paid with 4242 → 11,18 € succeeded,
+  order paid, push sent; an abandoned emulator order became failed after
+  30 minutes.
+
 ### Milestones and exit criteria
 
 | # | Content | Done when |

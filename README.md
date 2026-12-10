@@ -20,6 +20,7 @@ Flutter app (Provider)  ──►  Firebase (Spark, free): Auth · Firestore · 
    TheMealDB (recipes)      Laptop worker (Node, `cd worker && npm start`)
                              - turns orderRequests into priced orders
                              - pushes order status changes (FCM)
+                             - Stripe test payments (bonus)
 ```
 
 No Cloud Functions (they need the paid Blaze plan): a Node worker on the
@@ -74,8 +75,8 @@ Test accounts (customer and admin): `ACCOUNTS.md`.
 
 ```bash
 flutter analyze && flutter test            # 49 tests
-cd worker && npm test                       # 18 tests (pricing, pushes)
-cd worker && npm run test:rules             # 26 Firestore rules tests (emulator)
+cd worker && npm test                       # 23 tests (pricing, pushes, payments)
+cd worker && npm run test:rules             # 30 Firestore rules tests (emulator)
 ```
 
 ## Secrets

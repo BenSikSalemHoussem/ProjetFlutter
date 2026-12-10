@@ -54,7 +54,7 @@ Each step names what to show and the requirement it proves (see
 **8. Bonuses**
 - **Offline (B1)**: open two meals online. Airplane mode on → red strip *Hors ligne* at the bottom; menu and photos still shown; an already-opened meal shows its recipe (sqflite cache); a new one shows *Pas de connexion Internet* + *Réessayer*. Airplane mode off → strip disappears, *Réessayer* works.
 - **AI (B2)**: Drawer → *Assistant IA* → chip *Quelque chose d'épicé avec du poulet* → *Proposer des plats*: 1–3 chicken dishes with a reason in French. Tap a card → meal page. Explain: the app sends the menu read from Firestore + the question to Gemini, keeps only real dish ids, keyword fallback if Gemini is down.
-- Stripe test payment (B3): when done.
+- **Card payment (B3)**: cart → *Commander* → **Carte bancaire (test Stripe)** → the Stripe sheet shows TEST MODE and the amount in € → card `4242 4242 4242 4242`, 12/34, 123 → "Paiement accepté", order "Payée", push "Commande reçue" (laptop log `payment confirm …: paid`). Explain: secret key on the laptop, amount from the stored total, checked with Stripe, `payments` document. Optional: Stripe test dashboard → Payments.
 
 ## If something goes wrong
 
