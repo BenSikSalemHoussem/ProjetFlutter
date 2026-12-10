@@ -130,6 +130,26 @@ describe('orders', () => {
   test('nobody deletes an order', () => assertFails(deleteDoc(doc(as('admin'), 'orders/o1'))));
 });
 
+describe('paymentRequests (bonus B3)', () => {
+  const pay = (uid, extra = {}) => ({ uid, orderId: 'o1', action: 'start', status: 'pending', createdAt: serverTimestamp(), ...extra });
+  test('the owner of the order asks to pay it', () => assertSucceeds(addDoc(collection(as('alice'), 'paymentRequests'), pay('alice'))));
+  test('not for an order of someone else, not in their name', async () => {
+    await assertFails(addDoc(collection(as('bob'), 'paymentRequests'), pay('bob')));
+    await assertFails(addDoc(collection(as('bob'), 'paymentRequests'), pay('alice')));
+  });
+  test('only start or confirm, pending, no extra field (no amount from the app)', async () => {
+    await assertFails(addDoc(collection(as('alice'), 'paymentRequests'), pay('alice', { action: 'refund' })));
+    await assertFails(addDoc(collection(as('alice'), 'paymentRequests'), pay('alice', { status: 'done' })));
+    await assertFails(addDoc(collection(as('alice'), 'paymentRequests'), pay('alice', { amount: 1 })));
+  });
+  test('owner reads the answer; nobody changes it', async () => {
+    const ref = await addDoc(collection(as('alice'), 'paymentRequests'), pay('alice'));
+    await assertSucceeds(getDoc(doc(as('alice'), `paymentRequests/${ref.id}`)));
+    await assertFails(getDoc(doc(as('bob'), `paymentRequests/${ref.id}`)));
+    await assertFails(updateDoc(doc(as('alice'), `paymentRequests/${ref.id}`), { status: 'done' }));
+  });
+});
+
 describe('payments and everything else', () => {
   test('nobody writes payments', () => assertFails(setDoc(doc(as('alice'), 'payments/p1'), { uid: 'alice' })));
   test('unknown collections are denied', () => assertFails(setDoc(doc(as('admin'), 'aiUsage/alice'), { count: 0 })));

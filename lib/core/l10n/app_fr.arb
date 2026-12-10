@@ -169,5 +169,10 @@
   "ai_noResult": "Aucun plat trouvé. Essayez d'autres mots.",
   "ai_rateLimited": "Vous avez beaucoup demandé ! Réessayez dans une heure.",
   "ai_error": "L'assistant n'a pas pu répondre. Réessayez.",
-  "ai_serverTimeout": "Le serveur du restaurant ne répond pas. Réessayez dans un instant."
+  "ai_serverTimeout": "Le serveur du restaurant ne répond pas. Réessayez dans un instant.",
+  "checkout_card": "Carte bancaire (test Stripe)",
+  "payment_payNow": "Payer maintenant",
+  "payment_success": "Paiement accepté. Votre commande part en cuisine !",
+  "payment_cancelled": "Paiement annulé. Vous pouvez payer plus tard depuis la commande.",
+  "payment_error": "Le paiement n'a pas abouti. Réessayez."
 }

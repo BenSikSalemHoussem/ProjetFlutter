@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../../bonus/payment/stripe_gateway.dart';
+
 /// How an order is paid. Checkout only calls [pay]; the card payment
 /// (Stripe, bonus B3) is a second implementation of the same interface.
 abstract class PaymentGateway {
@@ -30,5 +32,5 @@ class CashGateway implements PaymentGateway {
   Future<bool> pay(BuildContext context, String orderId) async => true;
 }
 
-/// The payment methods offered at checkout (B3 adds StripeGateway here).
-const List<PaymentGateway> paymentGateways = [CashGateway()];
+/// The payment methods offered at checkout (card = bonus B3).
+const List<PaymentGateway> paymentGateways = [CashGateway(), StripeGateway()];

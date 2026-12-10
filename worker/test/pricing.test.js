@@ -45,7 +45,7 @@ test('bad fields are refused', () => {
   assert.throws(() => validateRequest({ ...okReq, address: 'short' }, times), code('bad-address'));
   assert.throws(() => validateRequest({ ...okReq, phone: '1234' }, times), code('bad-phone'));
   assert.throws(() => validateRequest({ ...okReq, note: 'x'.repeat(201) }, times), code('bad-note'));
-  assert.throws(() => validateRequest({ ...okReq, paymentMethod: 'card' }, times), code('bad-payment-method'));
+  assert.throws(() => validateRequest({ ...okReq, paymentMethod: 'bitcoin' }, times), code('bad-payment-method'));
 });
 test('old or late-synced requests expire', () => {
   assert.throws(() => validateRequest(okReq, { ...times, createdAtMs: now - 31_000 }), code('expired'));

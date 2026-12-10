@@ -86,7 +86,23 @@ service cloud.firestore {
       allow create, delete: if false;
     }
 
-    // payments (bonus B3) and aiUsage (bonus B2) are written by the worker only.
+    // paymentRequests/{id} (bonus B3): "start" (get the Stripe payment sheet
+    // secret) or "confirm" (ask the worker to check the payment) for one of
+    // the customer's own orders. The worker answers on the same document.
+    match /paymentRequests/{requestId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'orderId', 'action', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.action in ['start', 'confirm']
+        && request.resource.data.orderId is string
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // payments (bonus B3) are written by the worker only.
     match /payments/{paymentId} {
       allow read: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
       allow write: if false;

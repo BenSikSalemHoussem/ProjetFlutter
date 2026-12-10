@@ -92,9 +92,10 @@ class OrdersProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Places the order. Returns the order id, or null with [checkoutError] set.
+  /// Places the order. Returns the order id and whether the payment step is
+  /// done (cash: always; card: paid), or null with [checkoutError] set.
   /// Payment ([pay]) runs only once the worker has created the order.
-  Future<String?> checkout({
+  Future<({String orderId, bool paid})?> checkout({
     required CartProvider cart,
     required MenuProvider menu,
     required String address,
@@ -126,10 +127,11 @@ class OrdersProvider extends ChangeNotifier {
         paymentMethod: paymentMethod,
       );
       // 3. Payment (cash: nothing to do). 4. Empty the cart.
-      await pay(orderId);
+      // The order exists now: the cart is emptied even if the card payment
+      // is cancelled (the order then waits, with a Pay now button).
+      final paid = await pay(orderId);
       cart.clear();
-      // M4 adds the local "order received" notification here.
-      return orderId;
+      return (orderId: orderId, paid: paid);
     } catch (e, st) {
       debugPrint('checkout failed: $e\n$st');
       _checkoutError = messageForError(e);

@@ -315,5 +315,10 @@
   "ai_noResult": "No dish found. Try other words.",
   "ai_rateLimited": "You asked a lot! Try again in an hour.",
   "ai_error": "The assistant could not answer. Try again.",
-  "ai_serverTimeout": "The restaurant server is not answering. Try again in a moment."
+  "ai_serverTimeout": "The restaurant server is not answering. Try again in a moment.",
+  "checkout_card": "Card (Stripe test)",
+  "payment_payNow": "Pay now",
+  "payment_success": "Payment accepted. Your order is on its way to the kitchen!",
+  "payment_cancelled": "Payment cancelled. You can pay later from the order.",
+  "payment_error": "The payment did not go through. Try again."
 }

@@ -60,7 +60,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final auth = context.read<AuthProvider>();
     final gateway = _gateway;
 
-    final orderId = await orders.checkout(
+    final result = await orders.checkout(
       cart: cart,
       menu: context.read<MenuProvider>(),
       address: _address.text.trim(),
@@ -71,7 +71,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
     if (!mounted) return;
 
-    if (orderId == null) {
+    if (result == null) {
       final error = orders.checkoutError;
       if (error != null) showErrorSnack(context, error);
       // Prices changed or the cart became empty: back to the cart to look.
@@ -79,16 +79,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       return;
     }
 
-    // Local "order received" notification right away; the worker's push for
-    // the same order replaces it (same notification id).
+    final orderId = result.orderId;
+
+    // Local "order received" notification right away (not for an unpaid card
+    // order: it is not sent to the kitchen yet); the worker's push for the
+    // same order replaces it (same notification id).
     final l = AppLocalizations.of(context);
     final number = orderId.substring(0, orderId.length < 6 ? orderId.length : 6).toUpperCase();
-    unawaited(context.read<PushService>().showLocalOrderReceived(
-          orderId: orderId,
-          uid: auth.user?.uid ?? '',
-          title: l.notif_receivedTitle,
-          body: l.notif_receivedBody(number),
-        ));
+    if (result.paid) {
+      unawaited(context.read<PushService>().showLocalOrderReceived(
+            orderId: orderId,
+            uid: auth.user?.uid ?? '',
+            title: l.notif_receivedTitle,
+            body: l.notif_receivedBody(number),
+          ));
+    }
 
     // Remember the delivery details when the profile had none.
     final user = auth.user;

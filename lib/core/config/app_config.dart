@@ -14,9 +14,10 @@ class AppConfig {
   static const String bannerAdUnitId = 'ca-app-pub-3940256099942544/6300978111';
   static const String interstitialAdUnitId = 'ca-app-pub-3940256099942544/1033173712';
 
-  /// Stripe publishable TEST key, passed at build time (bonus B3):
-  /// flutter run --dart-define=STRIPE_PK=pk_test_...
-  static const String stripePublishableKey = String.fromEnvironment('STRIPE_PK');
+  /// Stripe publishable TEST key (bonus B3). Public by design: it can only
+  /// open a payment sheet; creating and checking payments needs the secret
+  /// key, which stays in the laptop worker.
+  static const String stripePublishableKey = 'pk_test_51Uib6uQdvyIKJ1N3UF6JbsS41VwfW90kEhP856rI2cWV0gjkHwJasfCJyLVocZSHz8yjkjahc6Uc2mHgm4N26pvB00ras3pZX6';
 
   /// Android notification channel, same id as the manifest default.
   static const String notificationChannelId = 'orders_channel';

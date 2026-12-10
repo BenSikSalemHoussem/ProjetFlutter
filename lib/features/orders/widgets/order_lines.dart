@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../../bonus/payment/pay_now_button.dart';
 import '../../../core/utils/money.dart';
 import '../models/order.dart';
 import '../models/order_status.dart';
@@ -34,6 +35,7 @@ class OrderLines extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         PaymentBadge(order: order),
+        if (PayNowButton.shownFor(order)) PayNowButton(order: order),
       ],
     );
   }
