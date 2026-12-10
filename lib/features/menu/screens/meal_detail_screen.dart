@@ -8,6 +8,7 @@ import '../../../app/route_args.dart';
 import '../../../core/utils/firebase_error_messages.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/async_view.dart';
+import '../models/cuisine.dart';
 import '../models/meal.dart';
 import '../models/recipe.dart';
 import '../providers/menu_provider.dart';
@@ -186,11 +187,15 @@ class _RecipeSection extends StatelessWidget {
           );
         }
         final recipe = snapshot.data!;
+        final cuisine = cuisineName(
+          mealId: recipe.id,
+          area: recipe.area,
+          lang: Localizations.localeOf(context).languageCode,
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (recipe.area.isNotEmpty && recipe.area != 'Unknown')
-              Text(l.meal_area(recipe.area), style: theme.textTheme.bodyMedium),
+            if (cuisine.isNotEmpty) Text(l.meal_area(cuisine), style: theme.textTheme.bodyMedium),
             const SizedBox(height: 16),
             Text(l.meal_ingredients, style: theme.textTheme.titleMedium),
             const SizedBox(height: 4),
