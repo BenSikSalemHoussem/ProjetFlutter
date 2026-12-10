@@ -1,9 +1,9 @@
 # Handoff: where the project is and what comes next
 
 Open this file in a new Claude Code session and say:
-"read HANDOFF.md and continue with M5".
+"read HANDOFF.md and continue" (next: bonuses B1–B3, or demo rehearsal).
 
-Last update: 2026-12-09, after M4 (branch `develop`, commit `41bccf4` + this file).
+Last update: 2026-12-10, after M5 (branch `develop`). All mandatory requirements are done.
 
 ---
 
@@ -60,7 +60,7 @@ Academic Flutter food-ordering app (team of 4, each student presents a module).
 
 ```bash
 flutter analyze                      # must say "No issues found!"
-flutter test                         # 21 tests
+flutter test                         # 36 tests
 cd worker && npm test                # 18 tests (pricing + push decision)
 cd worker && npm run test:rules      # 26 Firestore rules tests (emulator)
 cd worker && npm start               # REQUIRED to place orders and get pushes
@@ -104,6 +104,7 @@ flutter build apk --release
 | **M1** | Core (theme, FR/EN/AR, validators, money, errors), settings (language, theme), auth (email, Google, forgot password), splash (Lottie), shell (Drawer + BottomNavigationBar + nested Menu navigator), profile, starter rules | phone |
 | **M2** | 40 seeded meals (no pork/alcohol, FR/AR names, TND prices), menu by category (TabBar, Hero), meal detail (TheMealDB recipe via http), live availability | phone + emulator |
 | **M3** | sqflite cart (badge, swipe + Undo, animated total), checkout through the worker (price refresh, offline guard, validated form, profile prefill), confirmation (Lottie), orders tabs, live tracking stepper, admin orders (advance status) and meals (price/availability), full rules + tests | emulator (customer) + phone (admin) |
+| **M5** | Test banner (shell) + interstitial (after confirmation, once per order); app + notification icon; cuisine names translated/corrected; sign-up name race fixed; tests for validators/money/cuisine; docs: TRACEABILITY, DATA_MODEL, DEMO_SCRIPT, all module READMEs, root README with screenshots, requirements ticked | phone (ads, icon, cuisine) |
 | **M4** | Worker pushes on each status in the customer's language, dead tokens removed, no double push after restart; `NotificationRouter` single owner of taps (app open / background / killed → tracking screen); local "order received" right after checkout replaced by the push (one tray entry per order); token deleted on logout | phone: all 3 tap paths, incl. after logout/login |
 
 Device state at handoff: phone signed in as the test **customer**; worker
@@ -113,37 +114,14 @@ was running in the session (restart it with `npm start`).
 
 ## 4. Next steps
 
-### M5 — ads and documentation (required)
+### M5 — done
 
-Plan: design doc "Step 5 — M5 ads and documentation" (5.1–5.10).
-
-1. **Ads (AdMob test IDs)** — check the App ID meta-data in
-   `android/app/src/main/AndroidManifest.xml` and `google_mobile_ads`
-   initialization first.
-   - `lib/features/ads/services/ads_service.dart`: preload an
-     `InterstitialAd`; `showInterstitialOnce(orderId)` after the order
-     confirmation, at most once per order, never during a payment, reload
-     after close; errors logged and ignored.
-   - `lib/features/ads/widgets/banner_ad_widget.dart`: adaptive `BannerAd`,
-     fixed height, collapses to 0 on failure, disposed with the widget.
-   - `lib/features/ads/README.md`.
-2. **Missing module READMEs**: `auth`, `profile`, `settings`, `shell`.
-3. **Docs**: `docs/TRACEABILITY.md` (requirement → screen, files, owner,
-   demo step, status), `docs/DATA_MODEL.md` (Firestore collections, sqflite
-   tables, push data `{type, orderId, status, uid}`), `docs/DEMO_SCRIPT.md`
-   (devices, accounts, CUJ 1 → 5 → 2 → 3 → 4 incl. push in 3 states → ads →
-   bonuses, backup video), tick the 17 boxes in `docs/REQUIREMENTS.md` with
-   links, update the root `README.md` (screenshots, how to run, module
-   ownership, forbidden APIs, toolchain).
-4. **Tests still missing**: validators (valid/invalid), money formatting
-   fr/en/ar. (`recipe`, `order_status` tests exist; `widget_test.dart` is
-   already gone.)
-5. **Polish found in M4**: notification small icon is the default Flutter
-   one (add a white monochrome drawable and set it in
-   `AndroidInitializationSettings` + manifest
-   `com.google.firebase.messaging.default_notification_icon`); Lahmacun
-   recipe shows "Cuisine : Vietnamese" (TheMealDB data; hide or override).
-6. Run on the phone, commit, explain M5.
+See the "Implementation notes (M5)" in the design doc. Open points:
+- Sign-up name race fix is not re-tested on a device (needs a new account;
+  ask the student before creating one).
+- The demo phone must have its **ad-blocking DNS off**, or ads never load.
+- First `flutter build apk` after a resource change sometimes fails with no
+  message (Gradle daemon); running it again works.
 
 ### Bonuses (optional, after M5) — design Steps 6–8
 

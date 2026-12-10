@@ -722,6 +722,37 @@ What M3 did differently from Step 3, and why:
   tap, background tap after logout/login, killed-app tap → tracking screen;
   French texts from `users/{uid}.locale`.
 
+### Implementation notes (M5, 2026-12-10)
+
+- **Ads**: `AdsService` (singleton, `init()` not awaited in `main`) preloads
+  the interstitial and shows it when the customer leaves the confirmation
+  screen (either button or Back), once per order, never while
+  `paymentInProgress` (for B3). The banner sits under the shell's
+  IndexedStack and takes no space until loaded. Failed loads are retried
+  after 5/15/45 s.
+- **"Unable to obtain a JavascriptEngine" on every ad request** was an
+  ad-blocking DNS on the demo phone, not the code. Before finding it we
+  tried Ads SDK 23.6/24.9/25.5 and `google_mobile_ads` 5.1.0 (which needs
+  Dart 3.2.3: not allowed on Flutter 3.16.2); all reverted. Kept:
+  `google_mobile_ads` 4.0.0 (SDK 22.5.0), which serves test ads fine.
+- **"Retour au menu"** now selects the Menu tab (`shellTabRequest`), it used
+  to land on the empty cart.
+- **Icons**: adaptive app icon (white fork and knife on the seed orange,
+  monochrome layer for themed icons) + legacy PNGs; FCM default
+  notification icon/colour in the manifest; local notifications use the same
+  small icon. Samsung's shade shows the app icon, so the launcher icon was
+  the visible fix.
+- **Cuisine** on the meal detail is translated (FR/AR) and corrected for two
+  seeded meals with a wrong TheMealDB area (`menu/models/cuisine.dart`).
+- **English prices**: "TND 33.000" (intl gave "TND33.000").
+- **Sign-up race fixed**: the auth listener could create the profile with an
+  empty `displayName` after sign-up had saved the name (merge write); the
+  listener no longer writes an empty name. Not re-tested on a device (needs
+  a new test account).
+- **Docs**: `docs/TRACEABILITY.md`, `docs/DATA_MODEL.md`, `docs/DEMO_SCRIPT.md`,
+  READMEs for every module, root `README.md` with screenshots, requirements
+  ticked. Tests: 36 Flutter (validators, money fr/en/ar, cuisine added).
+
 ### Milestones and exit criteria
 
 | # | Content | Done when |
