@@ -6,8 +6,8 @@ public, delete these accounts (or change their passwords) first.
 
 | Role | Email | Password | How to sign in |
 | --- | --- | --- | --- |
-| Customer | `client.demo@foodorder.test` | `Demoq4sc17nl7` | Login screen, email + password |
-| Admin | `admin.demo@foodorder.test` | `Admin476d135e1e9` | Login screen, email + password; Drawer → Administration |
+| Customer | `client.demo@foodorder.test` | `test123` | Login screen, email + password |
+| Admin | `admin.demo@foodorder.test` | `test123` | Login screen, email + password; Drawer → Administration |
 
 Your own Google account also works with "Continue with Google" (no password stored here).
 
