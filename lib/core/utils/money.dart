@@ -4,7 +4,8 @@ import 'package:intl/intl.dart';
 /// rounding errors; it is formatted only for display.
 String formatMillimes(int millimes, String locale) {
   final format = NumberFormat.currency(locale: locale, name: 'TND', symbol: 'TND', decimalDigits: 3);
-  return format.format(millimes / 1000);
+  // English puts the code right before the digits ("TND33.000"): add a space.
+  return format.format(millimes / 1000).replaceFirst(RegExp(r'^TND(?=\d)'), 'TND\u00a0');
 }
 
 /// "12.5" or "12,500" -> 12500. Call only on a value that passed Validators.priceTnd.
